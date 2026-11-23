@@ -74,3 +74,9 @@ Verified on:
    - **Figure 6:** Fixed syntax error (missing `+`) in AKT RPPA phosphosite mean calculation and seeded Monte Carlo ratio bootstraps.
    - **Figure 7:** Fixed redundant `rep(d$Time, 5)` row recycling and Donor 2 `dil4` SE column reference (`d1$X05_1_STD` → `d2$X05_1_STD`).
    - **All figures:** Replaced all hardcoded local user paths with script-relative paths and environment variables.
+
+---
+
+## License
+
+This repository is released under the [MIT License](LICENSE).
