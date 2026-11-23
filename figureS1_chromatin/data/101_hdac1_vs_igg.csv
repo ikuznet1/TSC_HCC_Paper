@@ -1,0 +1,25 @@
+target,geno,mouse,v,set
+HDAC1,WT,1706,1.02343383369471,H3K27ac-gaining regions
+HDAC1,WT,1749,0.91136134367874,H3K27ac-gaining regions
+HDAC1,WT,1750,1.01462995713602,H3K27ac-gaining regions
+HDAC1,TSC LKO,1747,0.964179496350129,H3K27ac-gaining regions
+HDAC1,TSC LKO,1748,0.957449574517429,H3K27ac-gaining regions
+HDAC1,TSC LKO,1755,1.00089988514771,H3K27ac-gaining regions
+HDAC1,TFE3 KO,1741,0.875967334036672,H3K27ac-gaining regions
+HDAC1,TFE3 KO,1746,0.952738072393704,H3K27ac-gaining regions
+HDAC1,TFE3 KO,1751,1.01263128473026,H3K27ac-gaining regions
+HDAC1,dKO,1708,1.06313989946772,H3K27ac-gaining regions
+HDAC1,dKO,1744,1.02138975402913,H3K27ac-gaining regions
+HDAC1,dKO,1754,0.876349320179269,H3K27ac-gaining regions
+HDAC1,WT,1706,1.34434341617394,HDAC1's own peaks (positive control)
+HDAC1,WT,1749,1.29734079410225,HDAC1's own peaks (positive control)
+HDAC1,WT,1750,1.48653782904064,HDAC1's own peaks (positive control)
+HDAC1,TSC LKO,1747,1.15664521498067,HDAC1's own peaks (positive control)
+HDAC1,TSC LKO,1748,1.14188008258684,HDAC1's own peaks (positive control)
+HDAC1,TSC LKO,1755,1.25059044400638,HDAC1's own peaks (positive control)
+HDAC1,TFE3 KO,1741,1.17492303185734,HDAC1's own peaks (positive control)
+HDAC1,TFE3 KO,1746,1.00500036129778,HDAC1's own peaks (positive control)
+HDAC1,TFE3 KO,1751,1.57444826354031,HDAC1's own peaks (positive control)
+HDAC1,dKO,1708,1.28601277104628,HDAC1's own peaks (positive control)
+HDAC1,dKO,1744,1.25075994533544,HDAC1's own peaks (positive control)
+HDAC1,dKO,1754,1.33089881762059,HDAC1's own peaks (positive control)

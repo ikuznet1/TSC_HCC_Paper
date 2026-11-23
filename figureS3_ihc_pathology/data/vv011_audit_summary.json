@@ -1,0 +1,1674 @@
+{
+  "slides_reconciliation": {
+    "total_rows": 96,
+    "cpc35143_active_slides": 95,
+    "excluded_slides": [
+      "CPC18885_2024_03_26_557_HE.scn"
+    ],
+    "stains": {
+      "H&E": 20,
+      "GS": 19,
+      "Keratin19": 19,
+      "Ki67": 19,
+      "Arginase1": 18
+    },
+    "unique_blocks": 20,
+    "unique_mice": 15,
+    "mice_by_genotype": {
+      "DKO": 6,
+      "WT": 5,
+      "TSC KO": 4
+    },
+    "blocks_by_genotype": {
+      "TSC KO": 8,
+      "DKO": 7,
+      "WT": 5
+    },
+    "newly_indexed_slides": {
+      "ab572109e6298f0d": {
+        "filename": "CPC35143_2025_06_06_644.scn",
+        "width_px": 35096,
+        "height_px": 38757,
+        "mpp_x": 0.27
+      },
+      "0623e4ee47272e40": {
+        "filename": "CPC35143_2025_06_20_Arginase1_Slide15.scn",
+        "width_px": 37510,
+        "height_px": 26590,
+        "mpp_x": 0.27
+      }
+    },
+    "n_visually_verified_labels": 15,
+    "visually_verified_labels": {
+      "8b4b1ab7839084d5": "Ki67_Slide14: printed '723B' (OCR misread '7238'), 6/5/2025, DAB-rb, T-3, *H2(20)",
+      "31e7faccad41186e": "Ki67_Slide1: printed '6/5/2025' with faint top of '6' (OCR misread '3/5/2025'), 652, DAB-rb, T-2, *H2(20)",
+      "f2886c5be551c333": "Arginase1_Slide10: printed 'DAB-rb' (OCR misread 'DAB-rt'), 659A, 6/3/2025, T-4, *H2(20)",
+      "6fb1da75268dd818": "Ki67_Slide9: printed 'DAB-rb' (OCR misread 'DAB-rt'), 659B, 6/5/2025, T-3, *H2(20)",
+      "92c5a6f7dd1eeaf4": "CPC18885_557_HE: printed 'CPC-15841- / 557 / Liver / H&E / AY' \u2014 unrelated cohort, excluded",
+      "6f64f7159831a9d5": "GS_Sliide18: printed '6/5/2025' (OCR misread '8/5/2025'), 659B, DAB-rb, T7, *H2(20)",
+      "79da25df3da8bd3e": "GS_Sliide5: printed 'T-6' (OCR misread 'T-8'), 668, 6/5/2025, DAB-rb, *H2(20)",
+      "7606c022b081b00b": "GS_Sliide15: printed 'T7' (OCR misread '17'), 723B, 6/5/2025, DAB-rb, *H2(20)",
+      "95a2a6c63e97aa12": "GS_Sliide19: printed 'DAB-rb' (OCR misread 'DAB-ib'), 659A, 6/5/2025, T7, *H2(20)",
+      "db0a96696696cc31": "Keratin19_Slide15: printed 'CPC35142 Keratin19' (OCR misread 'Kerabin19'), 652, 6/13/2025, DAB-rt, T-2, *H2(20)",
+      "ed228ffbdfe27297": "Keratin19_Slide19: printed 'DAB-rt' (OCR misread 'DAB-r'), 645, 6/13/2025, T-2, *H2(20)",
+      "64056f641feda0b0": "659D_HE: printed 'CPC-17100- / 659 D / H&E / AY' (OCR stripped letter 'D' -> '659')",
+      "dbdd9909f2390a3a": "723B_HE: printed 'CPC-17100- / 723 B / Liver / H&E / AY' (OCR stripped letter 'B' -> '723')",
+      "ab572109e6298f0d": "644_HE: printed 'CPC-17100- / 644 / Liver / H&E / AY'; newly indexed via /api/slides/{id}/info",
+      "0623e4ee47272e40": "Arginase1_Slide15: printed '652 / CPC35142 Arg1 / 6/3/2025 / DAB-rb / T-3 / *H2(20)'; newly indexed via /api/slides/{id}/info"
+    },
+    "ocr_corrections_count": 25,
+    "ocr_corrections": [
+      {
+        "slide_id": "64056f641feda0b0",
+        "filename": "CPC35143_2025_06_06_659D.scn",
+        "field": "block_id",
+        "ocr": "659",
+        "verified": "659D",
+        "reason": "H&E label has space before block letter (e.g. '723 B'), OCR parser dropped suffix"
+      },
+      {
+        "slide_id": "dbdd9909f2390a3a",
+        "filename": "CPC35143_2025_06_06_723B.scn",
+        "field": "block_id",
+        "ocr": "723",
+        "verified": "723B",
+        "reason": "H&E label has space before block letter (e.g. '723 B'), OCR parser dropped suffix"
+      },
+      {
+        "slide_id": "3f45c585a1ca0cb3",
+        "filename": "CPC35143_2025_06_06_723C.scn",
+        "field": "block_id",
+        "ocr": "723",
+        "verified": "723C",
+        "reason": "H&E label has space before block letter (e.g. '723 B'), OCR parser dropped suffix"
+      },
+      {
+        "slide_id": "9794a573327836f7",
+        "filename": "CPC35143_2025_06_06_726A.scn",
+        "field": "block_id",
+        "ocr": "726",
+        "verified": "726A",
+        "reason": "H&E label has space before block letter (e.g. '723 B'), OCR parser dropped suffix"
+      },
+      {
+        "slide_id": "521ebdbe1e27617b",
+        "filename": "CPC35143_2025_06_06_726C.scn",
+        "field": "block_id",
+        "ocr": "726",
+        "verified": "726C",
+        "reason": "H&E label has space before block letter (e.g. '723 B'), OCR parser dropped suffix"
+      },
+      {
+        "slide_id": "919cab31b3dd7d14",
+        "filename": "CPC35143_2025_06_06_737A.scn",
+        "field": "block_id",
+        "ocr": "737",
+        "verified": "737A",
+        "reason": "H&E label has space before block letter (e.g. '723 B'), OCR parser dropped suffix"
+      },
+      {
+        "slide_id": "637c99f925fa1caa",
+        "filename": "CPC35143_2025_06_06_737B.scn",
+        "field": "block_id",
+        "ocr": "737",
+        "verified": "737B",
+        "reason": "H&E label has space before block letter (e.g. '723 B'), OCR parser dropped suffix"
+      },
+      {
+        "slide_id": "f2886c5be551c333",
+        "filename": "CPC35143_2025_06_20_Arginase1_Slide10.scn",
+        "field": "dab_species",
+        "ocr": "Reeara un dn | 6/3/2025 | DAB-rt | 659A | T-4 | CPC35142 Arg1 | Kristina Li | *H2(20)",
+        "verified": "DAB-rb",
+        "reason": "Visual check of label JPEG confirms printed DAB species"
+      },
+      {
+        "slide_id": "b2bc718cc15d3b6b",
+        "filename": "CPC35143_2025_06_20_GS_Sliide10.scn",
+        "field": "tray",
+        "ocr": "T7",
+        "verified": "T-7",
+        "reason": "Label prints 'T7' without hyphen (OCR read '17' on 723B); normalized to T-7"
+      },
+      {
+        "slide_id": "fb731cb11690b05e",
+        "filename": "CPC35143_2025_06_20_GS_Sliide11.scn",
+        "field": "tray",
+        "ocr": "T7",
+        "verified": "T-7",
+        "reason": "Label prints 'T7' without hyphen (OCR read '17' on 723B); normalized to T-7"
+      },
+      {
+        "slide_id": "ffb3ccc7eb527042",
+        "filename": "CPC35143_2025_06_20_GS_Sliide12.scn",
+        "field": "tray",
+        "ocr": "T7",
+        "verified": "T-7",
+        "reason": "Label prints 'T7' without hyphen (OCR read '17' on 723B); normalized to T-7"
+      },
+      {
+        "slide_id": "449edbf22f5300ac",
+        "filename": "CPC35143_2025_06_20_GS_Sliide13.scn",
+        "field": "tray",
+        "ocr": "T7",
+        "verified": "T-7",
+        "reason": "Label prints 'T7' without hyphen (OCR read '17' on 723B); normalized to T-7"
+      },
+      {
+        "slide_id": "2991cc5dbf2fe4f8",
+        "filename": "CPC35143_2025_06_20_GS_Sliide14.scn",
+        "field": "tray",
+        "ocr": "T7",
+        "verified": "T-7",
+        "reason": "Label prints 'T7' without hyphen (OCR read '17' on 723B); normalized to T-7"
+      },
+      {
+        "slide_id": "7606c022b081b00b",
+        "filename": "CPC35143_2025_06_20_GS_Sliide15.scn",
+        "field": "tray",
+        "ocr": "17",
+        "verified": "T-7",
+        "reason": "Label prints 'T7' without hyphen (OCR read '17' on 723B); normalized to T-7"
+      },
+      {
+        "slide_id": "9fff03d87f633166",
+        "filename": "CPC35143_2025_06_20_GS_Sliide16.scn",
+        "field": "tray",
+        "ocr": "T7",
+        "verified": "T-7",
+        "reason": "Label prints 'T7' without hyphen (OCR read '17' on 723B); normalized to T-7"
+      },
+      {
+        "slide_id": "ca11335e0e06b2dc",
+        "filename": "CPC35143_2025_06_20_GS_Sliide17.scn",
+        "field": "tray",
+        "ocr": "T7",
+        "verified": "T-7",
+        "reason": "Label prints 'T7' without hyphen (OCR read '17' on 723B); normalized to T-7"
+      },
+      {
+        "slide_id": "6f64f7159831a9d5",
+        "filename": "CPC35143_2025_06_20_GS_Sliide18.scn",
+        "field": "stain_date",
+        "ocr": "8/5/2025",
+        "verified": "6/5/2025",
+        "reason": "Visual check of label JPEG confirms thermal smudge on '6'"
+      },
+      {
+        "slide_id": "6f64f7159831a9d5",
+        "filename": "CPC35143_2025_06_20_GS_Sliide18.scn",
+        "field": "tray",
+        "ocr": "T7",
+        "verified": "T-7",
+        "reason": "Label prints 'T7' without hyphen (OCR read '17' on 723B); normalized to T-7"
+      },
+      {
+        "slide_id": "95a2a6c63e97aa12",
+        "filename": "CPC35143_2025_06_20_GS_Sliide19.scn",
+        "field": "tray",
+        "ocr": "T7",
+        "verified": "T-7",
+        "reason": "Label prints 'T7' without hyphen (OCR read '17' on 723B); normalized to T-7"
+      },
+      {
+        "slide_id": "95a2a6c63e97aa12",
+        "filename": "CPC35143_2025_06_20_GS_Sliide19.scn",
+        "field": "dab_species",
+        "ocr": "Remeach UM ONi | 6/5/2025 | DAB-ib | 659A | T7 | CPC35142 GS | Kristina Li | *H2(20)",
+        "verified": "DAB-rb",
+        "reason": "Visual check of label JPEG confirms printed DAB species"
+      },
+      {
+        "slide_id": "79da25df3da8bd3e",
+        "filename": "CPC35143_2025_06_20_GS_Sliide5.scn",
+        "field": "tray",
+        "ocr": "T-8",
+        "verified": "T-6",
+        "reason": "Visual check of label JPEG confirms printed 'T-6'"
+      },
+      {
+        "slide_id": "ed228ffbdfe27297",
+        "filename": "CPC35143_2025_06_20_Keratin19_Slide19.scn",
+        "field": "dab_species",
+        "ocr": "Raceart.um in: | 6/13/2025 | DAB-r | 645 | T-2 | CPC35142 Keratin19 | Kristina Li | *H2(20)",
+        "verified": "DAB-rt",
+        "reason": "Visual check of label JPEG confirms printed DAB species"
+      },
+      {
+        "slide_id": "31e7faccad41186e",
+        "filename": "CPC35143_2025_06_20_Ki67_Slide1.scn",
+        "field": "stain_date",
+        "ocr": "3/5/2025",
+        "verified": "6/5/2025",
+        "reason": "Visual check of label JPEG confirms thermal smudge on '6'"
+      },
+      {
+        "slide_id": "8b4b1ab7839084d5",
+        "filename": "CPC35143_2025_06_20_Ki67_Slide14.scn",
+        "field": "block_id",
+        "ocr": "7238",
+        "verified": "723B",
+        "reason": "Visual check of label JPEG confirms printed '723B'"
+      },
+      {
+        "slide_id": "6fb1da75268dd818",
+        "filename": "CPC35143_2025_06_20_Ki67_Slide9.scn",
+        "field": "dab_species",
+        "ocr": "Fesearsh use \u00d6ny | 6/5/2025 | DAB-rt | 659B | T-3 | CPC35142 Ki67 | Kristina Li | *H2(20)",
+        "verified": "DAB-rb",
+        "reason": "Visual check of label JPEG confirms printed DAB species"
+      }
+    ],
+    "tray_tumor_confounding": {
+      "Arginase1": {
+        "stain_date": "2025-06-03",
+        "dab_species": "DAB-rb",
+        "n_slides": 18,
+        "crosstab_tray_vs_has_carcinoma": {
+          "T-3": {
+            "non_tumor": 8,
+            "tumor_carcinoma": 0
+          },
+          "T-4": {
+            "non_tumor": 0,
+            "tumor_carcinoma": 10
+          }
+        },
+        "fisher_exact_p": 2.2852964029434616e-05
+      },
+      "GS": {
+        "stain_date": "2025-06-05",
+        "dab_species": "DAB-rb",
+        "n_slides": 19,
+        "crosstab_tray_vs_has_carcinoma": {
+          "T-6": {
+            "non_tumor": 9,
+            "tumor_carcinoma": 0
+          },
+          "T-7": {
+            "non_tumor": 0,
+            "tumor_carcinoma": 10
+          }
+        },
+        "fisher_exact_p": 1.0825088224469028e-05
+      },
+      "Keratin19": {
+        "stain_date": "2025-06-13",
+        "dab_species": "DAB-rt",
+        "n_slides": 19,
+        "crosstab_tray_vs_has_carcinoma": {
+          "T-2": {
+            "non_tumor": 9,
+            "tumor_carcinoma": 0
+          },
+          "T-3": {
+            "non_tumor": 0,
+            "tumor_carcinoma": 10
+          }
+        },
+        "fisher_exact_p": 1.0825088224469028e-05
+      },
+      "Ki67": {
+        "stain_date": "2025-06-05",
+        "dab_species": "DAB-rb",
+        "n_slides": 19,
+        "crosstab_tray_vs_has_carcinoma": {
+          "T-2": {
+            "non_tumor": 9,
+            "tumor_carcinoma": 0
+          },
+          "T-3": {
+            "non_tumor": 0,
+            "tumor_carcinoma": 10
+          }
+        },
+        "fisher_exact_p": 1.0825088224469028e-05
+      }
+    }
+  },
+  "cpc19000_pathology_audit": {
+    "md5_hist_xlsx": "d3e83488923663e250ca1accf9fe9522",
+    "all_three_xlsx_copies_identical": true,
+    "n_blocks_sheet2": 82,
+    "cover_sheet_reported_slides": 83,
+    "cover_sheet_vs_sheet2_note": "Cover sheet drawing1.xml states '83 H&E-stained liver sections' while Pathology Narrative Sheet 2 lists 82 unique tissue block rows (0 hidden rows); 1-slide discrepancy likely reflects a blank/control or dropped section at CPC17100 accessioning.",
+    "pct_sum_anomalies": [
+      {
+        "block_id": "659F",
+        "excel_row": 21,
+        "raw_pcts": [
+          null,
+          0,
+          0,
+          0,
+          100,
+          0
+        ],
+        "sum": 100.0
+      },
+      {
+        "block_id": "752B",
+        "excel_row": 65,
+        "raw_pcts": [
+          60,
+          10,
+          0,
+          0,
+          0,
+          40
+        ],
+        "sum": 110.0
+      },
+      {
+        "block_id": "753B",
+        "excel_row": 67,
+        "raw_pcts": [
+          60,
+          10,
+          0,
+          0,
+          0,
+          40
+        ],
+        "sum": 110.0
+      },
+      {
+        "block_id": "758",
+        "excel_row": 75,
+        "raw_pcts": [
+          95,
+          5,
+          1,
+          0,
+          0,
+          0
+        ],
+        "sum": 101.0
+      }
+    ],
+    "cover_sheet_drawing_text": [
+      "Comparative Pathology Core",
+      "Request ID: CPC19000",
+      "Requester: Kristna Li (kli1@seas.upenn.edu)",
+      "PI: Zoltan Arany",
+      "Pathologist: Enrico Radaelli",
+      "Create Date: 3/11/2024",
+      "Report Date:",
+      "Request Type: Slide Evaluation",
+      "Account: T-cell mediated clearance of p16 positive cells to treat diseases of aging",
+      "Study Name: vv011_tsctfe2_HCC",
+      "Experimental Background:  These liver samples are either wild-type, TSC1 knock out, TFE3 knock out, or TSC1/TFE3 double knock out. Previous studies have shown that TSC1 knockout leads to spontaneous development of HCC and hepatomas. In this study, I hypothesize that this oncogenic drive is through TFE3 expression, and that the double-knock out should reverse this phenotype. I would like to have these livers graded/scored. The previous study that characterized this HCC growth in TSC1 knock out is: https://www.ncbi.nlm.nih.gov/pmc/articles/PMC3743103/",
+      "Number of slides: 83 H&E-stained liver sections",
+      "Sample preparation: H&E-stained liver sections",
+      "Comment:",
+      "This report comprises a general comment on this sheet and a detailed pathology narrative of histopathological findings on the next sheet. The evaluation of liver tumorigenesis has been performed in a blinded fashion without knowing the distribution of the 4 experimental groups included in the study. The histological composition of grossly detectable hepatic nodules has been semiquantitatively approximated (i.e., % area of the section) based on reported classification criteria (see Toolen et al., 2012).",
+      "A subset of examined liver sections was characterized by multicentric tumor growth with a spectrum of hepatocellular proliferations ranging from putative pretumoral lesions (i.e., foci of cellular alteration) to overt benign and malignant neoplasms (i.e., hepatocellular adenoma and carcinoma). The coexistence of both preneoplastic proliferations and neoplasms of different grades within the same sample suggests that tumor formation results from the gradual progression of a multistep carcinogenic process. Further supporting the establishment of multistep hepatocarcinogenesis, there is (i) a tendency for hepatocellular carcinoma to develop within an adenoma (i.e. foci of tumor progression) and (ii) no evidence of de novo hepatocellular carcinoma formation (i.e. original development of malignant hepatocellular proliferations not arising in the context of lower grade lesions). Tumor growths are often very heterogeneous resulting from the collision of multiple contiguous hepatocellular proliferations with different histologic features and grades. In addition, the tendency for hepatocellular carcinoma to develop within an adenoma (as foci of tumor progression) makes local invasion (one of the most reliable indicators of tumor malignancy) difficult to assess. In this context, carcinoma diagnosis relies entirely on the recognition of clear features of architectural or cytologic atypia.",
+      "A few samples (e.g., #752 and #753) exhibit proliferations that are not of hepatocellular origin. These include a combination of highly invasive malignant vasoformative tumor (likely hemangiosarcoma) that appear to arise from multicentric hamartomatous/dysplastic vasoformative proliferations in the portal areas.",
+      "Apart from the expected adaptive/secondary or background changes - which mainly include compression atrophy and loss of peritumoral hepatocytes, mixed inflammatory cell infiltrate, and oval cell hyperplasia - pronounced karyocytomegaly and multinucleation of individual nonneoplastic hepatocytes has been observed in many liver samples. Karyocytomegaly is a very common background finding usually associated with aging. It reflects hepatocyte polyploidy that occurs when there is duplication of nuclear material in the absence of cytokinesis. The result is an increase in the number of diploid nuclei per hepatocyte or an increase in the ploidy level of a single hepatocyte nucleus. Polyploidy drastically increases with age in specific strains of mice including C3H and DBA mice. Increased karyocytomegaly and multinucleation not associated with aging have been reported in association with a variety of experimental interventions and frequently in association with DNA damage of hepatocytes. Another finding that is not usually an expected background or secondary change is represented by the vacuolation (sometimes prominent) of the hepatic stellate cells (also known as Ito cells). This finding has been described in a few samples (e.g., #718 and #724) and its significance is currently unclear. While the function of this cell population is still uncertain, stellate cells contain lipid droplets storing vitamin A as retinol esters. However, in normal conditions, these droplets are barely evident microscopically and they are generally lost as the stellate cells become reactive as a consequence of various types of liver damage.",
+      "Unblinding to group distribution at this time may allow for further interpretation of these results.",
+      "Selected References:",
+      "Santoni-Rugiu E, Nagy P, Jensen MR, Factor VM, Thorgeirsson SS. Evolution of neoplastic development in the liver of transgenic mice co-expressing c-myc and transforming growth factor-alpha. Am J Pathol. 1996 Aug;149(2):407-28. PMID: 8701981; PMCID: PMC1865312.",
+      "Thoolen B, Maronpot RR, Harada T, Nyska A, Rousseaux C, Nolte T, Malarkey DE, Kaufmann W, K\u00fcttler K, Deschl U, Nakae D, Gregson R, Vinlove MP, Brix AE, Singh B, Belpoggi F, Ward JM. Proliferative and nonproliferative lesions of the rat and mouse hepatobiliary system. Toxicol Pathol. 2010 Dec;38(7 Suppl):5S-81S. doi: 10.1177/0192623310386499. PMID: 21191096.",
+      "Iannelli F, Collino A, Sinha S, Radaelli E, Nicoli P, D'Antiga L, Sonzogni A, Faivre J, Buendia MA, Sturm E, Thompson RJ, Knisely AS, Natoli G, Ghisletti S, Ciccarelli FD. Massive gene amplification drives paediatric hepatocellular carcinoma caused by bile salt export pump deficiency. Nat Commun. 2014 May 13;5:3850. doi: 10.1038/ncomms4850.PMID: 24819516"
+    ]
+  },
+  "vv011_cohort_and_incidence": {
+    "n_mice_key_total": 66,
+    "n_mice_cpc19000": 55,
+    "n_mice_missing_cpc19000": 11,
+    "missing_cpc19000_mice": [
+      "643",
+      "646",
+      "655",
+      "661",
+      "664",
+      "725",
+      "727",
+      "731",
+      "739",
+      "745",
+      "746"
+    ],
+    "key_counts_by_genotype": {
+      "TSC KO": 17,
+      "DKO": 17,
+      "WT": 16,
+      "TFE3 KO": 16
+    },
+    "genotyping_qc_findings": [
+      {
+        "mouse_id": "644",
+        "genotype_key": "WT",
+        "injection": "GFP",
+        "flags": [
+          "AFTER_SAC_PCR_DUPLICATES_PRESAC_ROW"
+        ]
+      },
+      {
+        "mouse_id": "645",
+        "genotype_key": "WT",
+        "injection": "GFP",
+        "flags": [
+          "HIGH_SAC_PRC_CT(27.43,sac_dTFE3=-4.15)"
+        ]
+      },
+      {
+        "mouse_id": "650",
+        "genotype_key": "TFE3 KO",
+        "injection": "GFP",
+        "flags": [
+          "LOW_SAC_dTFE3(1.98;sac_dNEO=-0.15)"
+        ]
+      },
+      {
+        "mouse_id": "659",
+        "genotype_key": "TSC KO",
+        "injection": "CRE",
+        "flags": [
+          "HIGH_SAC_PRC_CT_TUMOR(26.02,sac_dTFE3=1.37,sac_dNEO=0.55)"
+        ]
+      },
+      {
+        "mouse_id": "726",
+        "genotype_key": "DKO",
+        "injection": "CRE",
+        "flags": [
+          "NO_AFTER_SAC_PCR"
+        ]
+      },
+      {
+        "mouse_id": "741",
+        "genotype_key": "TFE3 KO",
+        "injection": "GFP",
+        "flags": [
+          "LIKELY_MISGENOTYPED_TFE3_WT(sac_dTFE3=0.82,sac_dNEO=5.44)",
+          "HIGH_PRE_dNEO(6.83)"
+        ]
+      },
+      {
+        "mouse_id": "747B",
+        "genotype_key": "DKO",
+        "injection": "CRE",
+        "flags": [
+          "MOUSE_NUM_CHECK_FALSE(gt_col=748)"
+        ]
+      },
+      {
+        "mouse_id": "758",
+        "genotype_key": "DKO",
+        "injection": "CRE",
+        "flags": [
+          "LOW_SAC_dTFE3(2.10;sac_dNEO=-1.64)"
+        ]
+      }
+    ],
+    "incidence_exact_55mice": {
+      "WT": {
+        "n": 15,
+        "carcinoma_only": 0,
+        "carcinoma_only_pct": 0.0,
+        "adenoma_only": 0,
+        "carcinoma_or_adenoma": 0,
+        "carcinoma_or_adenoma_pct": 0.0,
+        "hemangiosarcoma_only": 0,
+        "any_neoplasia": 0,
+        "any_neoplasia_pct": 0.0,
+        "dysplastic_foci": 0,
+        "dysplastic_foci_pct": 0.0,
+        "mean_pct_carcinoma_all": 0.0,
+        "mean_pct_hcc_plus_ad_all": 0.0
+      },
+      "TFE3 KO": {
+        "n": 12,
+        "carcinoma_only": 1,
+        "carcinoma_only_pct": 8.33,
+        "adenoma_only": 0,
+        "carcinoma_or_adenoma": 1,
+        "carcinoma_or_adenoma_pct": 8.33,
+        "hemangiosarcoma_only": 0,
+        "any_neoplasia": 1,
+        "any_neoplasia_pct": 8.33,
+        "dysplastic_foci": 1,
+        "dysplastic_foci_pct": 8.33,
+        "mean_pct_carcinoma_all": 2.92,
+        "mean_pct_hcc_plus_ad_all": 2.92
+      },
+      "TSC KO": {
+        "n": 14,
+        "carcinoma_only": 6,
+        "carcinoma_only_pct": 42.86,
+        "adenoma_only": 2,
+        "carcinoma_or_adenoma": 8,
+        "carcinoma_or_adenoma_pct": 57.14,
+        "hemangiosarcoma_only": 2,
+        "any_neoplasia": 10,
+        "any_neoplasia_pct": 71.43,
+        "dysplastic_foci": 10,
+        "dysplastic_foci_pct": 71.43,
+        "mean_pct_carcinoma_all": 18.44,
+        "mean_pct_hcc_plus_ad_all": 23.34
+      },
+      "DKO": {
+        "n": 14,
+        "carcinoma_only": 2,
+        "carcinoma_only_pct": 14.29,
+        "adenoma_only": 0,
+        "carcinoma_or_adenoma": 2,
+        "carcinoma_or_adenoma_pct": 14.29,
+        "hemangiosarcoma_only": 0,
+        "any_neoplasia": 2,
+        "any_neoplasia_pct": 14.29,
+        "dysplastic_foci": 1,
+        "dysplastic_foci_pct": 7.14,
+        "mean_pct_carcinoma_all": 9.91,
+        "mean_pct_hcc_plus_ad_all": 9.91
+      },
+      "fisher_tests": {
+        "carcinoma_only": {
+          "TSC_vs_DKO_p": 0.20869565217391303,
+          "TSC_vs_WT_p": 0.00632183908045977
+        },
+        "carcinoma_or_adenoma": {
+          "TSC_vs_DKO_p": 0.04607170099160947,
+          "TSC_vs_WT_p": 0.0006996501749125437
+        },
+        "any_neoplasia": {
+          "TSC_vs_DKO_p": 0.0063295493636050925,
+          "TSC_vs_WT_p": 4.997501249375311e-05
+        }
+      }
+    },
+    "incidence_741_reassigned_to_WT": {
+      "WT": {
+        "n": 16,
+        "carcinoma_only": 0,
+        "carcinoma_only_pct": 0.0,
+        "adenoma_only": 0,
+        "carcinoma_or_adenoma": 0,
+        "carcinoma_or_adenoma_pct": 0.0,
+        "hemangiosarcoma_only": 0,
+        "any_neoplasia": 0,
+        "any_neoplasia_pct": 0.0,
+        "dysplastic_foci": 0,
+        "dysplastic_foci_pct": 0.0,
+        "mean_pct_carcinoma_all": 0.0,
+        "mean_pct_hcc_plus_ad_all": 0.0
+      },
+      "TFE3 KO": {
+        "n": 11,
+        "carcinoma_only": 1,
+        "carcinoma_only_pct": 9.09,
+        "adenoma_only": 0,
+        "carcinoma_or_adenoma": 1,
+        "carcinoma_or_adenoma_pct": 9.09,
+        "hemangiosarcoma_only": 0,
+        "any_neoplasia": 1,
+        "any_neoplasia_pct": 9.09,
+        "dysplastic_foci": 1,
+        "dysplastic_foci_pct": 9.09,
+        "mean_pct_carcinoma_all": 3.18,
+        "mean_pct_hcc_plus_ad_all": 3.18
+      },
+      "TSC KO": {
+        "n": 14,
+        "carcinoma_only": 6,
+        "carcinoma_only_pct": 42.86,
+        "adenoma_only": 2,
+        "carcinoma_or_adenoma": 8,
+        "carcinoma_or_adenoma_pct": 57.14,
+        "hemangiosarcoma_only": 2,
+        "any_neoplasia": 10,
+        "any_neoplasia_pct": 71.43,
+        "dysplastic_foci": 10,
+        "dysplastic_foci_pct": 71.43,
+        "mean_pct_carcinoma_all": 18.44,
+        "mean_pct_hcc_plus_ad_all": 23.34
+      },
+      "DKO": {
+        "n": 14,
+        "carcinoma_only": 2,
+        "carcinoma_only_pct": 14.29,
+        "adenoma_only": 0,
+        "carcinoma_or_adenoma": 2,
+        "carcinoma_or_adenoma_pct": 14.29,
+        "hemangiosarcoma_only": 0,
+        "any_neoplasia": 2,
+        "any_neoplasia_pct": 14.29,
+        "dysplastic_foci": 1,
+        "dysplastic_foci_pct": 7.14,
+        "mean_pct_carcinoma_all": 9.91,
+        "mean_pct_hcc_plus_ad_all": 9.91
+      },
+      "fisher_tests": {
+        "carcinoma_only": {
+          "TSC_vs_DKO_p": 0.20869565217391303,
+          "TSC_vs_WT_p": 0.005057471264367817
+        },
+        "carcinoma_or_adenoma": {
+          "TSC_vs_DKO_p": 0.04607170099160947,
+          "TSC_vs_WT_p": 0.0005130767949358653
+        },
+        "any_neoplasia": {
+          "TSC_vs_DKO_p": 0.0063295493636050925,
+          "TSC_vs_WT_p": 3.331667499583542e-05
+        }
+      }
+    },
+    "incidence_excl_hemangiosarcoma_752_753": {
+      "WT": {
+        "n": 15,
+        "carcinoma_only": 0,
+        "carcinoma_only_pct": 0.0,
+        "adenoma_only": 0,
+        "carcinoma_or_adenoma": 0,
+        "carcinoma_or_adenoma_pct": 0.0,
+        "hemangiosarcoma_only": 0,
+        "any_neoplasia": 0,
+        "any_neoplasia_pct": 0.0,
+        "dysplastic_foci": 0,
+        "dysplastic_foci_pct": 0.0,
+        "mean_pct_carcinoma_all": 0.0,
+        "mean_pct_hcc_plus_ad_all": 0.0
+      },
+      "TFE3 KO": {
+        "n": 12,
+        "carcinoma_only": 1,
+        "carcinoma_only_pct": 8.33,
+        "adenoma_only": 0,
+        "carcinoma_or_adenoma": 1,
+        "carcinoma_or_adenoma_pct": 8.33,
+        "hemangiosarcoma_only": 0,
+        "any_neoplasia": 1,
+        "any_neoplasia_pct": 8.33,
+        "dysplastic_foci": 1,
+        "dysplastic_foci_pct": 8.33,
+        "mean_pct_carcinoma_all": 2.92,
+        "mean_pct_hcc_plus_ad_all": 2.92
+      },
+      "TSC KO": {
+        "n": 12,
+        "carcinoma_only": 6,
+        "carcinoma_only_pct": 50.0,
+        "adenoma_only": 2,
+        "carcinoma_or_adenoma": 8,
+        "carcinoma_or_adenoma_pct": 66.67,
+        "hemangiosarcoma_only": 0,
+        "any_neoplasia": 8,
+        "any_neoplasia_pct": 66.67,
+        "dysplastic_foci": 10,
+        "dysplastic_foci_pct": 83.33,
+        "mean_pct_carcinoma_all": 21.52,
+        "mean_pct_hcc_plus_ad_all": 27.23
+      },
+      "DKO": {
+        "n": 14,
+        "carcinoma_only": 2,
+        "carcinoma_only_pct": 14.29,
+        "adenoma_only": 0,
+        "carcinoma_or_adenoma": 2,
+        "carcinoma_or_adenoma_pct": 14.29,
+        "hemangiosarcoma_only": 0,
+        "any_neoplasia": 2,
+        "any_neoplasia_pct": 14.29,
+        "dysplastic_foci": 1,
+        "dysplastic_foci_pct": 7.14,
+        "mean_pct_carcinoma_all": 9.91,
+        "mean_pct_hcc_plus_ad_all": 9.91
+      },
+      "fisher_tests": {
+        "carcinoma_only": {
+          "TSC_vs_DKO_p": 0.08951945080091535,
+          "TSC_vs_WT_p": 0.003121516164994426
+        },
+        "carcinoma_or_adenoma": {
+          "TSC_vs_DKO_p": 0.013783820164221293,
+          "TSC_vs_WT_p": 0.00022296544035674466
+        },
+        "any_neoplasia": {
+          "TSC_vs_DKO_p": 0.013783820164221293,
+          "TSC_vs_WT_p": 0.00022296544035674466
+        }
+      }
+    },
+    "incidence_figure4R_reproduction_54mice": {
+      "WT": {
+        "n": 15,
+        "carcinoma_only": 0,
+        "carcinoma_only_pct": 0.0,
+        "adenoma_only": 0,
+        "carcinoma_or_adenoma": 0,
+        "carcinoma_or_adenoma_pct": 0.0,
+        "hemangiosarcoma_only": 0,
+        "any_neoplasia": 0,
+        "any_neoplasia_pct": 0.0,
+        "dysplastic_foci": 0,
+        "dysplastic_foci_pct": 0.0,
+        "mean_pct_carcinoma_all": 0.0,
+        "mean_pct_hcc_plus_ad_all": 0.0
+      },
+      "TFE3 KO": {
+        "n": 12,
+        "carcinoma_only": 1,
+        "carcinoma_only_pct": 8.33,
+        "adenoma_only": 0,
+        "carcinoma_or_adenoma": 1,
+        "carcinoma_or_adenoma_pct": 8.33,
+        "hemangiosarcoma_only": 0,
+        "any_neoplasia": 1,
+        "any_neoplasia_pct": 8.33,
+        "dysplastic_foci": 1,
+        "dysplastic_foci_pct": 8.33,
+        "mean_pct_carcinoma_all": 2.92,
+        "mean_pct_hcc_plus_ad_all": 2.92
+      },
+      "TSC KO": {
+        "n": 14,
+        "carcinoma_only": 6,
+        "carcinoma_only_pct": 42.86,
+        "adenoma_only": 2,
+        "carcinoma_or_adenoma": 8,
+        "carcinoma_or_adenoma_pct": 57.14,
+        "hemangiosarcoma_only": 2,
+        "any_neoplasia": 10,
+        "any_neoplasia_pct": 71.43,
+        "dysplastic_foci": 10,
+        "dysplastic_foci_pct": 71.43,
+        "mean_pct_carcinoma_all": 18.44,
+        "mean_pct_hcc_plus_ad_all": 23.34
+      },
+      "DKO": {
+        "n": 13,
+        "carcinoma_only": 2,
+        "carcinoma_only_pct": 15.38,
+        "adenoma_only": 0,
+        "carcinoma_or_adenoma": 2,
+        "carcinoma_or_adenoma_pct": 15.38,
+        "hemangiosarcoma_only": 0,
+        "any_neoplasia": 2,
+        "any_neoplasia_pct": 15.38,
+        "dysplastic_foci": 1,
+        "dysplastic_foci_pct": 7.69,
+        "mean_pct_carcinoma_all": 10.67,
+        "mean_pct_hcc_plus_ad_all": 10.67
+      },
+      "fisher_tests": {
+        "carcinoma_only": {
+          "TSC_vs_DKO_p": 0.20869565217391306,
+          "TSC_vs_WT_p": 0.00632183908045977
+        },
+        "carcinoma_or_adenoma": {
+          "TSC_vs_DKO_p": 0.04607170099160946,
+          "TSC_vs_WT_p": 0.0006996501749125437
+        },
+        "any_neoplasia": {
+          "TSC_vs_DKO_p": 0.006329549363605092,
+          "TSC_vs_WT_p": 4.997501249375311e-05
+        }
+      }
+    },
+    "cpc35142_selection_bias": {
+      "WT": {
+        "n_total_hist": 15,
+        "n_selected_cpc35142": 5,
+        "selected_mice": [
+          "644",
+          "645",
+          "660",
+          "667",
+          "668"
+        ],
+        "selected_carcinoma_n": 0,
+        "not_selected_carcinoma_n": 0,
+        "selected_hcc_or_ad_n": 0,
+        "not_selected_hcc_or_ad_n": 0,
+        "selected_mean_pct_carc": 0.0,
+        "not_selected_mean_pct_carc": 0.0
+      },
+      "TFE3 KO": {
+        "n_total_hist": 12,
+        "n_selected_cpc35142": 0,
+        "selected_mice": [],
+        "selected_carcinoma_n": 0,
+        "not_selected_carcinoma_n": 1,
+        "selected_hcc_or_ad_n": 0,
+        "not_selected_hcc_or_ad_n": 1,
+        "selected_mean_pct_carc": null,
+        "not_selected_mean_pct_carc": 2.92
+      },
+      "TSC KO": {
+        "n_total_hist": 14,
+        "n_selected_cpc35142": 4,
+        "selected_mice": [
+          "659",
+          "720",
+          "723",
+          "737"
+        ],
+        "selected_carcinoma_n": 4,
+        "not_selected_carcinoma_n": 2,
+        "selected_hcc_or_ad_n": 4,
+        "not_selected_hcc_or_ad_n": 4,
+        "selected_mean_pct_carc": 44.38,
+        "not_selected_mean_pct_carc": 8.07
+      },
+      "DKO": {
+        "n_total_hist": 14,
+        "n_selected_cpc35142": 6,
+        "selected_mice": [
+          "652",
+          "653",
+          "656",
+          "657",
+          "658",
+          "726"
+        ],
+        "selected_carcinoma_n": 1,
+        "not_selected_carcinoma_n": 1,
+        "selected_hcc_or_ad_n": 1,
+        "not_selected_hcc_or_ad_n": 1,
+        "selected_mean_pct_carc": 14.79,
+        "not_selected_mean_pct_carc": 6.25
+      },
+      "TSC_KO_selected_vs_unselected_carcinoma_fisher_p": 0.014985014985014984
+    }
+  },
+  "elisa_audit": {
+    "n_mice_wayne_nonnull": 51,
+    "n_mice_edit_nonnull": 36,
+    "ast_alt_xlsx_identical_to_afp_wayne": true,
+    "plate_discrepancies": [
+      "Mouse 657 (dKO) links to well G27 labeled '675' on AFP OD450 plate map.",
+      "Sheet1 R26 has unlinked placeholder '675' (no genotype/formula); Plate 1 well B5:B6 labeled '675' is linked to mouse 657 (R14) \u2014 digit transposition typo 657->675.",
+      "Mouse 722 (WT) has raw AFP OD450=0.1165 but hardcoded AFP=0.0 (no formula; for 745 OD=0.363 would interpolate to ~16.16 ng/mL, whereas 722 OD=0.1165 and 731 OD=0.0835 are below standard-curve intercept 0.1197).",
+      "Mouse 731 (dKO) has raw AFP OD450=0.0835 but hardcoded AFP=0.0 (no formula; for 745 OD=0.363 would interpolate to ~16.16 ng/mL, whereas 722 OD=0.1165 and 731 OD=0.0835 are below standard-curve intercept 0.1197).",
+      "Mouse 745 (TFE3 KO) has raw AFP OD450=0.3630 but hardcoded AFP=0.0 (no formula; for 745 OD=0.363 would interpolate to ~16.16 ng/mL, whereas 722 OD=0.1165 and 731 OD=0.0835 are below standard-curve intercept 0.1197).",
+      "Plate 1 lists '654' twice: wells B3:B4 (between 644 and 647, almost certainly unlinked mouse 645 WT; OD=0.160) and H3:H4 (after 653, linked to mouse 654 TFE3 KO; OD=0.169). Mouse 645 is left blank in Sheet1.",
+      "Plate 2 wells E9:E10 carry an unlinked sample labeled '783Bd?' (AFP OD=0.238; AST/ALT empty).",
+      "Unit/dilution note: ALT standard curve is in pg/mL (0-3000 pg/mL, 1:200 dilution noted), formula (OD-0.0581)/0.0003 does NOT multiply by 200; Figure 4B plots ALT/1000 labeled 'ALT (ng/mL)' (range 0.64-8.89 ng/mL). AFP standard curve is 0-10 ng/mL (1:200 noted), formula multiplies by 20 (range 0-239.9 ng/mL, matching Figure 4B axis 0-250 ng/mL)."
+    ]
+  },
+  "manuscript_figure_integrity": {
+    "supplementary_figure_3": {
+      "image_size_wh": [
+        2056,
+        2953
+      ],
+      "n_panels": 18,
+      "n_pairs_tested": 153,
+      "n_pair_transform_tests": 1224,
+      "confirmed_duplications": [
+        {
+          "pair": "GS__WT_2 vs GS__dKO_1",
+          "severity": "CRITICAL_EXACT_DUPLICATION",
+          "metrics": {
+            "panel_a": "GS__WT_2",
+            "panel_b": "GS__dKO_1",
+            "best_transform": "id",
+            "ncc_ds2": 1.0,
+            "dy": 10,
+            "dx": 0,
+            "r_R": 1.0,
+            "r_G": 1.0,
+            "r_B": 1.0,
+            "r_rgb_channel_mean": 1.0,
+            "r_gray": 1.0,
+            "mae": 0.0,
+            "rmse": 0.0,
+            "exact0_pct": 100.0,
+            "le1_pct": 100.0,
+            "ssim_local": 1.0,
+            "overlap_hw": [
+              447,
+              626
+            ]
+          }
+        },
+        {
+          "pair": "GS__WT_1 vs GS__dKO_2",
+          "severity": "CRITICAL_RESAMPLED_DUPLICATION",
+          "translation_metrics": {
+            "panel_a": "GS__WT_1",
+            "panel_b": "GS__dKO_2",
+            "best_transform": "id",
+            "ncc_ds2": 0.869545,
+            "dy": 1,
+            "dx": 0,
+            "r_R": 0.911164,
+            "r_G": 0.935194,
+            "r_B": 0.963936,
+            "r_rgb_channel_mean": 0.936765,
+            "r_gray": 0.94044,
+            "mae": 4.3894,
+            "rmse": 11.8166,
+            "exact0_pct": 63.877,
+            "le1_pct": 68.231,
+            "ssim_local": 0.83427,
+            "overlap_hw": [
+              456,
+              626
+            ]
+          },
+          "piecewise_row_metrics": {
+            "panel_a_hw": [
+              457,
+              626
+            ],
+            "panel_b_hw": [
+              456,
+              626
+            ],
+            "exact_zero_scanlines_dy0_top": 38,
+            "exact_zero_scanlines_dy1_bottom": 289,
+            "total_exact_zero_scanlines": 327,
+            "total_scanlines": 456,
+            "exact_zero_scanlines_pct": 71.71,
+            "piecewise_aligned_r_rgb_channel_mean": 0.989856,
+            "piecewise_aligned_r_channels": [
+              0.985832,
+              0.989906,
+              0.993829
+            ],
+            "piecewise_aligned_mae": 1.6117,
+            "piecewise_aligned_exact0_px_pct": 74.52,
+            "piecewise_aligned_ssim_local": 0.976671,
+            "explanation": "GS__WT_1 (457 px tall) and GS__dKO_2 (456 px tall) are the exact same source image pasted twice with a 1-px height reduction in dKO_2 (dropping 1 row near y=99 so top scanlines match at dy=0 and bottom scanlines match at dy=+1 with 327/456 [71.71%] complete scanlines bit-for-bit identical, MAE=0.000)."
+          }
+        }
+      ],
+      "max_non_duplicate_r_rgb_channel_mean": 0.15502,
+      "max_non_duplicate_ncc_ds2": 0.207207,
+      "top_12_pairs": [
+        {
+          "panel_a": "GS__WT_2",
+          "panel_b": "GS__dKO_1",
+          "best_transform": "id",
+          "ncc_ds2": 1.0,
+          "dy": 10,
+          "dx": 0,
+          "r_R": 1.0,
+          "r_G": 1.0,
+          "r_B": 1.0,
+          "r_rgb_channel_mean": 1.0,
+          "r_gray": 1.0,
+          "mae": 0.0,
+          "rmse": 0.0,
+          "exact0_pct": 100.0,
+          "le1_pct": 100.0,
+          "ssim_local": 1.0,
+          "overlap_hw": [
+            447,
+            626
+          ]
+        },
+        {
+          "panel_a": "GS__WT_1",
+          "panel_b": "GS__dKO_2",
+          "best_transform": "id",
+          "ncc_ds2": 0.869545,
+          "dy": 1,
+          "dx": 0,
+          "r_R": 0.911164,
+          "r_G": 0.935194,
+          "r_B": 0.963936,
+          "r_rgb_channel_mean": 0.936765,
+          "r_gray": 0.94044,
+          "mae": 4.3894,
+          "rmse": 11.8166,
+          "exact0_pct": 63.877,
+          "le1_pct": 68.231,
+          "ssim_local": 0.83427,
+          "overlap_hw": [
+            456,
+            626
+          ]
+        },
+        {
+          "panel_a": "GS__WT_2",
+          "panel_b": "GS__dKO_2",
+          "best_transform": "flipH_rot90",
+          "ncc_ds2": 0.207207,
+          "dy": -34,
+          "dx": 274,
+          "r_R": 0.085418,
+          "r_G": 0.13048,
+          "r_B": 0.186734,
+          "r_rgb_channel_mean": 0.134211,
+          "r_gray": 0.144431,
+          "mae": 32.5074,
+          "rmse": 46.7799,
+          "exact0_pct": 1.808,
+          "le1_pct": 5.34,
+          "ssim_local": 0.072308,
+          "overlap_hw": [
+            457,
+            352
+          ]
+        },
+        {
+          "panel_a": "GS__WT_1",
+          "panel_b": "GS__TSCLKO_1",
+          "best_transform": "flipH",
+          "ncc_ds2": 0.204708,
+          "dy": 110,
+          "dx": -77,
+          "r_R": 0.060608,
+          "r_G": 0.10534,
+          "r_B": 0.145365,
+          "r_rgb_channel_mean": 0.103771,
+          "r_gray": 0.115149,
+          "mae": 33.9595,
+          "rmse": 45.8782,
+          "exact0_pct": 1.335,
+          "le1_pct": 4.035,
+          "ssim_local": 0.073627,
+          "overlap_hw": [
+            347,
+            549
+          ]
+        },
+        {
+          "panel_a": "GS__dKO_1",
+          "panel_b": "GS__dKO_2",
+          "best_transform": "flipH_rot90",
+          "ncc_ds2": 0.204459,
+          "dy": -56,
+          "dx": 259,
+          "r_R": 0.089128,
+          "r_G": 0.135106,
+          "r_B": 0.200159,
+          "r_rgb_channel_mean": 0.141464,
+          "r_gray": 0.151222,
+          "mae": 31.9334,
+          "rmse": 46.4784,
+          "exact0_pct": 1.873,
+          "le1_pct": 5.672,
+          "ssim_local": 0.082556,
+          "overlap_hw": [
+            457,
+            367
+          ]
+        },
+        {
+          "panel_a": "GS__TSCLKO_2",
+          "panel_b": "GS__dKO_1",
+          "best_transform": "rot270",
+          "ncc_ds2": 0.199806,
+          "dy": -78,
+          "dx": 292,
+          "r_R": 0.097973,
+          "r_G": 0.153636,
+          "r_B": 0.213452,
+          "r_rgb_channel_mean": 0.15502,
+          "r_gray": 0.16541,
+          "mae": 30.5295,
+          "rmse": 43.6544,
+          "exact0_pct": 1.57,
+          "le1_pct": 4.702,
+          "ssim_local": 0.090437,
+          "overlap_hw": [
+            456,
+            334
+          ]
+        },
+        {
+          "panel_a": "Ki67__TSCLKO_2",
+          "panel_b": "GS__TSCLKO_2",
+          "best_transform": "id",
+          "ncc_ds2": 0.188372,
+          "dy": 75,
+          "dx": -68,
+          "r_R": 0.092174,
+          "r_G": 0.066888,
+          "r_B": 0.07539,
+          "r_rgb_channel_mean": 0.078151,
+          "r_gray": 0.078523,
+          "mae": 31.4353,
+          "rmse": 44.0149,
+          "exact0_pct": 1.522,
+          "le1_pct": 4.374,
+          "ssim_local": 0.093546,
+          "overlap_hw": [
+            381,
+            558
+          ]
+        },
+        {
+          "panel_a": "Ki67__TSCLKO_1",
+          "panel_b": "Ki67__TSCLKO_2",
+          "best_transform": "flipH",
+          "ncc_ds2": 0.18403,
+          "dy": 51,
+          "dx": -76,
+          "r_R": 0.087266,
+          "r_G": 0.078148,
+          "r_B": 0.130452,
+          "r_rgb_channel_mean": 0.098622,
+          "r_gray": 0.096767,
+          "mae": 21.6901,
+          "rmse": 33.1735,
+          "exact0_pct": 2.876,
+          "le1_pct": 8.171,
+          "ssim_local": 0.089181,
+          "overlap_hw": [
+            406,
+            550
+          ]
+        },
+        {
+          "panel_a": "GS__WT_1",
+          "panel_b": "GS__TSCLKO_2",
+          "best_transform": "flipH_rot270",
+          "ncc_ds2": 0.18282,
+          "dy": -5,
+          "dx": 60,
+          "r_R": 0.03457,
+          "r_G": 0.051238,
+          "r_B": 0.063018,
+          "r_rgb_channel_mean": 0.049609,
+          "r_gray": 0.052013,
+          "mae": 35.1983,
+          "rmse": 51.6219,
+          "exact0_pct": 1.501,
+          "le1_pct": 4.397,
+          "ssim_local": 0.080525,
+          "overlap_hw": [
+            457,
+            456
+          ]
+        },
+        {
+          "panel_a": "GS__WT_2",
+          "panel_b": "GS__TSCLKO_1",
+          "best_transform": "rot90",
+          "ncc_ds2": 0.161595,
+          "dy": -90,
+          "dx": 229,
+          "r_R": 0.045815,
+          "r_G": 0.101386,
+          "r_B": 0.174557,
+          "r_rgb_channel_mean": 0.107253,
+          "r_gray": 0.116031,
+          "mae": 34.6669,
+          "rmse": 46.1552,
+          "exact0_pct": 1.232,
+          "le1_pct": 3.718,
+          "ssim_local": 0.0742,
+          "overlap_hw": [
+            457,
+            397
+          ]
+        },
+        {
+          "panel_a": "GS__WT_2",
+          "panel_b": "GS__TSCLKO_2",
+          "best_transform": "flipH_rot270",
+          "ncc_ds2": 0.15178,
+          "dy": -54,
+          "dx": 250,
+          "r_R": 0.031488,
+          "r_G": 0.062702,
+          "r_B": 0.103825,
+          "r_rgb_channel_mean": 0.066005,
+          "r_gray": 0.068937,
+          "mae": 32.9476,
+          "rmse": 48.1322,
+          "exact0_pct": 1.458,
+          "le1_pct": 4.356,
+          "ssim_local": 0.08169,
+          "overlap_hw": [
+            457,
+            376
+          ]
+        },
+        {
+          "panel_a": "GS__TSCLKO_1",
+          "panel_b": "GS__dKO_1",
+          "best_transform": "flipH_rot270",
+          "ncc_ds2": 0.150312,
+          "dy": -85,
+          "dx": 72,
+          "r_R": 0.024747,
+          "r_G": 0.048648,
+          "r_B": 0.073206,
+          "r_rgb_channel_mean": 0.048867,
+          "r_gray": 0.053134,
+          "mae": 34.1395,
+          "rmse": 46.3582,
+          "exact0_pct": 1.3,
+          "le1_pct": 3.877,
+          "ssim_local": 0.076332,
+          "overlap_hw": [
+            457,
+            457
+          ]
+        }
+      ]
+    },
+    "figure_4": {
+      "image_size_wh": [
+        2056,
+        2953
+      ],
+      "panel_d_he": {
+        "n_panels": 6,
+        "n_pairs_tested": 15,
+        "n_pair_transform_tests": 120,
+        "duplications_found": 0,
+        "max_r_rgb_channel_mean": 0.123431,
+        "max_ncc_ds2": 0.129583,
+        "all_15_pairs": [
+          {
+            "panel_a": "HE_4x_WT",
+            "panel_b": "HE_20x_dKO",
+            "best_transform": "flipH_rot270",
+            "ncc_ds2": 0.129244,
+            "dy": 261,
+            "dx": -14,
+            "r_R": 0.087998,
+            "r_G": 0.138967,
+            "r_B": 0.143327,
+            "r_rgb_channel_mean": 0.123431,
+            "r_gray": 0.126647,
+            "mae": 32.9529,
+            "rmse": 45.4156,
+            "exact0_pct": 1.196,
+            "le1_pct": 3.565,
+            "ssim_local": 0.099582,
+            "overlap_hw": [
+              320,
+              427
+            ]
+          },
+          {
+            "panel_a": "HE_4x_dKO",
+            "panel_b": "HE_20x_dKO",
+            "best_transform": "rot270",
+            "ncc_ds2": 0.129583,
+            "dy": -64,
+            "dx": -81,
+            "r_R": 0.042735,
+            "r_G": 0.06211,
+            "r_B": 0.058949,
+            "r_rgb_channel_mean": 0.054598,
+            "r_gray": 0.056324,
+            "mae": 29.1249,
+            "rmse": 39.4694,
+            "exact0_pct": 1.203,
+            "le1_pct": 3.672,
+            "ssim_local": 0.110644,
+            "overlap_hw": [
+              367,
+              431
+            ]
+          },
+          {
+            "panel_a": "HE_4x_WT",
+            "panel_b": "HE_20x_WT",
+            "best_transform": "flipH_rot90",
+            "ncc_ds2": 0.061534,
+            "dy": 255,
+            "dx": -12,
+            "r_R": 0.034053,
+            "r_G": 0.062642,
+            "r_B": 0.064874,
+            "r_rgb_channel_mean": 0.053856,
+            "r_gray": 0.054488,
+            "mae": 33.6678,
+            "rmse": 46.1254,
+            "exact0_pct": 1.112,
+            "le1_pct": 3.424,
+            "ssim_local": 0.075512,
+            "overlap_hw": [
+              326,
+              427
+            ]
+          },
+          {
+            "panel_a": "HE_4x_WT",
+            "panel_b": "HE_4x_dKO",
+            "best_transform": "flipH_rot270",
+            "ncc_ds2": 0.109898,
+            "dy": 259,
+            "dx": -60,
+            "r_R": 0.020219,
+            "r_G": 0.062744,
+            "r_B": 0.065941,
+            "r_rgb_channel_mean": 0.049635,
+            "r_gray": 0.050598,
+            "mae": 22.6111,
+            "rmse": 35.1857,
+            "exact0_pct": 2.033,
+            "le1_pct": 6.081,
+            "ssim_local": 0.179255,
+            "overlap_hw": [
+              322,
+              427
+            ]
+          },
+          {
+            "panel_a": "HE_4x_dKO",
+            "panel_b": "HE_20x_WT",
+            "best_transform": "flipH_rot90",
+            "ncc_ds2": 0.072882,
+            "dy": 121,
+            "dx": -10,
+            "r_R": 0.034965,
+            "r_G": 0.048163,
+            "r_B": 0.04339,
+            "r_rgb_channel_mean": 0.042173,
+            "r_gray": 0.042545,
+            "mae": 29.4652,
+            "rmse": 38.8937,
+            "exact0_pct": 1.188,
+            "le1_pct": 3.535,
+            "ssim_local": 0.077195,
+            "overlap_hw": [
+              427,
+              431
+            ]
+          },
+          {
+            "panel_a": "HE_4x_WT",
+            "panel_b": "HE_4x_TSCLKO",
+            "best_transform": "rot180",
+            "ncc_ds2": 0.091145,
+            "dy": 142,
+            "dx": -28,
+            "r_R": 0.069917,
+            "r_G": 0.045715,
+            "r_B": 0.001139,
+            "r_rgb_channel_mean": 0.038924,
+            "r_gray": 0.044543,
+            "mae": 21.8859,
+            "rmse": 31.6555,
+            "exact0_pct": 1.799,
+            "le1_pct": 5.386,
+            "ssim_local": 0.161567,
+            "overlap_hw": [
+              439,
+              400
+            ]
+          },
+          {
+            "panel_a": "HE_4x_TSCLKO",
+            "panel_b": "HE_20x_WT",
+            "best_transform": "rot90",
+            "ncc_ds2": 0.05576,
+            "dy": 62,
+            "dx": -62,
+            "r_R": 0.022218,
+            "r_G": 0.03581,
+            "r_B": 0.030072,
+            "r_rgb_channel_mean": 0.029367,
+            "r_gray": 0.030226,
+            "mae": 30.045,
+            "rmse": 38.0534,
+            "exact0_pct": 1.045,
+            "le1_pct": 3.173,
+            "ssim_local": 0.075008,
+            "overlap_hw": [
+              427,
+              428
+            ]
+          },
+          {
+            "panel_a": "HE_4x_TSCLKO",
+            "panel_b": "HE_4x_dKO",
+            "best_transform": "flipV",
+            "ncc_ds2": 0.096124,
+            "dy": 35,
+            "dx": -51,
+            "r_R": 0.010217,
+            "r_G": 0.037423,
+            "r_B": 0.036347,
+            "r_rgb_channel_mean": 0.027996,
+            "r_gray": 0.029995,
+            "mae": 20.7487,
+            "rmse": 31.4014,
+            "exact0_pct": 1.902,
+            "le1_pct": 5.703,
+            "ssim_local": 0.171954,
+            "overlap_hw": [
+              546,
+              380
+            ]
+          },
+          {
+            "panel_a": "HE_20x_TSCLKO",
+            "panel_b": "HE_20x_dKO",
+            "best_transform": "rot180",
+            "ncc_ds2": 0.044197,
+            "dy": -65,
+            "dx": -36,
+            "r_R": 0.029299,
+            "r_G": 0.025736,
+            "r_B": 0.019236,
+            "r_rgb_channel_mean": 0.024757,
+            "r_gray": 0.025782,
+            "mae": 32.5046,
+            "rmse": 42.364,
+            "exact0_pct": 1.081,
+            "le1_pct": 3.171,
+            "ssim_local": 0.06748,
+            "overlap_hw": [
+              526,
+              395
+            ]
+          },
+          {
+            "panel_a": "HE_20x_WT",
+            "panel_b": "HE_20x_dKO",
+            "best_transform": "rot180",
+            "ncc_ds2": 0.049472,
+            "dy": 115,
+            "dx": 0,
+            "r_R": 0.015332,
+            "r_G": 0.026744,
+            "r_B": 0.029371,
+            "r_rgb_channel_mean": 0.023816,
+            "r_gray": 0.024224,
+            "mae": 34.2623,
+            "rmse": 45.0098,
+            "exact0_pct": 1.056,
+            "le1_pct": 3.161,
+            "ssim_local": 0.064276,
+            "overlap_hw": [
+              476,
+              427
+            ]
+          },
+          {
+            "panel_a": "HE_4x_TSCLKO",
+            "panel_b": "HE_20x_dKO",
+            "best_transform": "rot180",
+            "ncc_ds2": 0.056031,
+            "dy": -7,
+            "dx": -28,
+            "r_R": 0.023218,
+            "r_G": 0.026144,
+            "r_B": 0.010263,
+            "r_rgb_channel_mean": 0.019875,
+            "r_gray": 0.023258,
+            "mae": 27.4609,
+            "rmse": 35.2862,
+            "exact0_pct": 1.178,
+            "le1_pct": 3.498,
+            "ssim_local": 0.11095,
+            "overlap_hw": [
+              581,
+              403
+            ]
+          },
+          {
+            "panel_a": "HE_4x_WT",
+            "panel_b": "HE_20x_TSCLKO",
+            "best_transform": "flipH_rot270",
+            "ncc_ds2": 0.069758,
+            "dy": 248,
+            "dx": -41,
+            "r_R": 0.029922,
+            "r_G": 0.019243,
+            "r_B": 0.005858,
+            "r_rgb_channel_mean": 0.018341,
+            "r_gray": 0.019661,
+            "mae": 29.8496,
+            "rmse": 42.8659,
+            "exact0_pct": 1.488,
+            "le1_pct": 4.434,
+            "ssim_local": 0.100121,
+            "overlap_hw": [
+              333,
+              427
+            ]
+          },
+          {
+            "panel_a": "HE_4x_TSCLKO",
+            "panel_b": "HE_20x_TSCLKO",
+            "best_transform": "flipH_rot270",
+            "ncc_ds2": 0.080249,
+            "dy": 249,
+            "dx": -12,
+            "r_R": 0.027901,
+            "r_G": 0.016773,
+            "r_B": 0.00433,
+            "r_rgb_channel_mean": 0.016335,
+            "r_gray": 0.017341,
+            "mae": 24.7432,
+            "rmse": 34.5835,
+            "exact0_pct": 1.507,
+            "le1_pct": 4.566,
+            "ssim_local": 0.100827,
+            "overlap_hw": [
+              332,
+              428
+            ]
+          },
+          {
+            "panel_a": "HE_20x_WT",
+            "panel_b": "HE_20x_TSCLKO",
+            "best_transform": "flipH_rot270",
+            "ncc_ds2": 0.059948,
+            "dy": 248,
+            "dx": -25,
+            "r_R": 0.012338,
+            "r_G": 0.013279,
+            "r_B": 0.012189,
+            "r_rgb_channel_mean": 0.012602,
+            "r_gray": 0.012634,
+            "mae": 34.57,
+            "rmse": 45.2214,
+            "exact0_pct": 1.004,
+            "le1_pct": 2.99,
+            "ssim_local": 0.061052,
+            "overlap_hw": [
+              343,
+              427
+            ]
+          },
+          {
+            "panel_a": "HE_4x_dKO",
+            "panel_b": "HE_20x_TSCLKO",
+            "best_transform": "flipH_rot270",
+            "ncc_ds2": 0.074634,
+            "dy": 257,
+            "dx": -42,
+            "r_R": 0.008247,
+            "r_G": 0.005331,
+            "r_B": 0.004034,
+            "r_rgb_channel_mean": 0.005871,
+            "r_gray": 0.006896,
+            "mae": 25.377,
+            "rmse": 35.7708,
+            "exact0_pct": 1.589,
+            "le1_pct": 4.683,
+            "ssim_local": 0.100545,
+            "overlap_hw": [
+              324,
+              431
+            ]
+          }
+        ]
+      },
+      "gross_liver_photos": {
+        "n_panels": 3,
+        "n_pairs_tested": 3,
+        "duplications_found": 0,
+        "note": "All 3 gross liver specimens are visually and structurally distinct (high baseline r_rgb ~0.50 reflects shared white gauze + red liver + ruler layout; Gross_2_mid has a horizontally mirrored ruler orientation \u2014 harmless display flip, not a duplication).",
+        "all_3_pairs": [
+          {
+            "panel_a": "Gross_1_top",
+            "panel_b": "Gross_2_mid",
+            "best_transform": "rot180",
+            "ncc_ds2": 0.706159,
+            "dy": 140,
+            "dx": 81,
+            "r_R": 0.489115,
+            "r_G": 0.528123,
+            "r_B": 0.524866,
+            "r_rgb_channel_mean": 0.514035,
+            "r_gray": 0.518998,
+            "mae": 43.031,
+            "rmse": 60.5572,
+            "exact0_pct": 1.357,
+            "le1_pct": 4.016,
+            "ssim_local": 0.286142,
+            "overlap_hw": [
+              292,
+              550
+            ]
+          },
+          {
+            "panel_a": "Gross_1_top",
+            "panel_b": "Gross_3_bot",
+            "best_transform": "flipH_rot90",
+            "ncc_ds2": 0.71217,
+            "dy": -74,
+            "dx": 45,
+            "r_R": 0.501375,
+            "r_G": 0.579204,
+            "r_B": 0.614799,
+            "r_rgb_channel_mean": 0.565126,
+            "r_gray": 0.574567,
+            "mae": 40.4295,
+            "rmse": 59.5626,
+            "exact0_pct": 1.13,
+            "le1_pct": 3.397,
+            "ssim_local": 0.248693,
+            "overlap_hw": [
+              432,
+              449
+            ]
+          },
+          {
+            "panel_a": "Gross_2_mid",
+            "panel_b": "Gross_3_bot",
+            "best_transform": "id",
+            "ncc_ds2": 0.69368,
+            "dy": -22,
+            "dx": 83,
+            "r_R": 0.490176,
+            "r_G": 0.561512,
+            "r_B": 0.547324,
+            "r_rgb_channel_mean": 0.533004,
+            "r_gray": 0.541996,
+            "mae": 38.5362,
+            "rmse": 58.0816,
+            "exact0_pct": 2.053,
+            "le1_pct": 6.073,
+            "ssim_local": 0.263541,
+            "overlap_hw": [
+              402,
+              547
+            ]
+          }
+        ]
+      },
+      "panel_c_measured_bar_percentages": {
+        "dKO": 13.23,
+        "TFE3_KO": 9.33,
+        "TSC_LKO": 59.03,
+        "WT": 0.0
+      }
+    }
+  }
+}

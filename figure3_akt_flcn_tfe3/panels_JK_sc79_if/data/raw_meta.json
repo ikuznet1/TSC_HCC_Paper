@@ -1,0 +1,167 @@
+[
+ {
+  "cond": "DA495",
+  "rep": "rep1",
+  "laser488": 5.92,
+  "dapi_max": 4095,
+  "tfe3_max": 4095,
+  "tfe3_sat_frac": 2.765655517578125e-05,
+  "dapi_sat_frac": 0.0011920928955078125,
+  "tfe3_p50": 21.0,
+  "tfe3_p99": 2687.0
+ },
+ {
+  "cond": "DA495",
+  "rep": "rep2",
+  "laser488": 5.92,
+  "dapi_max": 4095,
+  "tfe3_max": 4095,
+  "tfe3_sat_frac": 3.24249267578125e-05,
+  "dapi_sat_frac": 0.00012969970703125,
+  "tfe3_p50": 79.0,
+  "tfe3_p99": 1664.0
+ },
+ {
+  "cond": "DA495",
+  "rep": "rep3",
+  "laser488": 5.92,
+  "dapi_max": 4095,
+  "tfe3_max": 4095,
+  "tfe3_sat_frac": 2.6702880859375e-05,
+  "dapi_sat_frac": 0.00036144256591796875,
+  "tfe3_p50": 271.0,
+  "tfe3_p99": 2176.0
+ },
+ {
+  "cond": "DA291",
+  "rep": "rep1",
+  "laser488": 5.92,
+  "dapi_max": 4095,
+  "tfe3_max": 4095,
+  "tfe3_sat_frac": 4.76837158203125e-06,
+  "dapi_sat_frac": 0.0021886825561523438,
+  "tfe3_p50": 287.0,
+  "tfe3_p99": 2326.0
+ },
+ {
+  "cond": "DA291",
+  "rep": "rep2",
+  "laser488": 5.92,
+  "dapi_max": 4095,
+  "tfe3_max": 4095,
+  "tfe3_sat_frac": 3.910064697265625e-05,
+  "dapi_sat_frac": 0.004652976989746094,
+  "tfe3_p50": 130.0,
+  "tfe3_p99": 2864.0
+ },
+ {
+  "cond": "DA291",
+  "rep": "rep3",
+  "laser488": 5.92,
+  "dapi_max": 4095,
+  "tfe3_max": 4095,
+  "tfe3_sat_frac": 3.910064697265625e-05,
+  "dapi_sat_frac": 0.0047760009765625,
+  "tfe3_p50": 57.0,
+  "tfe3_p99": 2990.25
+ },
+ {
+  "cond": "DA495_SC79",
+  "rep": "rep1",
+  "laser488": 6.38,
+  "dapi_max": 4095,
+  "tfe3_max": 4095,
+  "tfe3_sat_frac": 3.147125244140625e-05,
+  "dapi_sat_frac": 0.0020074844360351562,
+  "tfe3_p50": 29.0,
+  "tfe3_p99": 1235.0
+ },
+ {
+  "cond": "DA495_SC79",
+  "rep": "rep2",
+  "laser488": 6.38,
+  "dapi_max": 4095,
+  "tfe3_max": 4095,
+  "tfe3_sat_frac": 2.765655517578125e-05,
+  "dapi_sat_frac": 0.0008306503295898438,
+  "tfe3_p50": 54.0,
+  "tfe3_p99": 1511.0
+ },
+ {
+  "cond": "DA495_SC79",
+  "rep": "rep3",
+  "laser488": 6.38,
+  "dapi_max": 4095,
+  "tfe3_max": 4095,
+  "tfe3_sat_frac": 1.430511474609375e-05,
+  "dapi_sat_frac": 0.0020809173583984375,
+  "tfe3_p50": 55.0,
+  "tfe3_p99": 1375.0
+ },
+ {
+  "cond": "DA312",
+  "rep": "rep1",
+  "laser488": 6.38,
+  "dapi_max": 4095,
+  "tfe3_max": 4095,
+  "tfe3_sat_frac": 2.86102294921875e-06,
+  "dapi_sat_frac": 0.000934600830078125,
+  "tfe3_p50": 36.0,
+  "tfe3_p99": 2082.0
+ },
+ {
+  "cond": "DA312",
+  "rep": "rep2",
+  "laser488": 6.38,
+  "dapi_max": 4095,
+  "tfe3_max": 4095,
+  "tfe3_sat_frac": 7.534027099609375e-05,
+  "dapi_sat_frac": 0.0018100738525390625,
+  "tfe3_p50": 104.0,
+  "tfe3_p99": 2297.0
+ },
+ {
+  "cond": "DA312",
+  "rep": "rep3",
+  "laser488": 6.38,
+  "dapi_max": 4095,
+  "tfe3_max": 4095,
+  "tfe3_sat_frac": 3.24249267578125e-05,
+  "dapi_sat_frac": 0.0017681121826171875,
+  "tfe3_p50": 366.0,
+  "tfe3_p99": 2540.0
+ },
+ {
+  "cond": "DA312_SC79",
+  "rep": "rep1",
+  "laser488": 6.38,
+  "dapi_max": 4095,
+  "tfe3_max": 4095,
+  "tfe3_sat_frac": 9.5367431640625e-06,
+  "dapi_sat_frac": 0.0008449554443359375,
+  "tfe3_p50": 67.0,
+  "tfe3_p99": 1802.0
+ },
+ {
+  "cond": "DA312_SC79",
+  "rep": "rep2",
+  "laser488": 6.38,
+  "dapi_max": 4095,
+  "tfe3_max": 4095,
+  "tfe3_sat_frac": 5.7220458984375e-06,
+  "dapi_sat_frac": 0.000606536865234375,
+  "tfe3_p50": 76.0,
+  "tfe3_p99": 1457.0
+ },
+ {
+  "cond": "DA312_SC79",
+  "rep": "rep3",
+  "laser488": 6.38,
+  "dapi_max": 4095,
+  "tfe3_max": 4095,
+  "tfe3_sat_frac": 3.814697265625e-05,
+  "dapi_sat_frac": 0.001873016357421875,
+  "tfe3_p50": 358.0,
+  "tfe3_p99": 2247.0
+ }
+]

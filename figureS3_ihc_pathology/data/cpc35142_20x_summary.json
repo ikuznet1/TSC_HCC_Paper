@@ -1,0 +1,22 @@
+{
+  "n_tiles_total": 580,
+  "n_tiles_by_stain": {
+    "Ki67": 228,
+    "H&E": 200,
+    "Keratin19": 152
+  },
+  "n_tiles_by_role": {
+    "H&E::stratified_interior": 200,
+    "Keratin19::hotspot_ck19_rawtop": 19,
+    "Keratin19::hotspot_ck19_top": 57,
+    "Keratin19::interior_parenchyma": 76,
+    "Ki67::stratified_interior": 228
+  },
+  "ki67_ov_vs_20x_li020_spearman_rho": 0.3268754184731352,
+  "ki67_ov_vs_20x_li020_spearman_p": 0.17195091980258057,
+  "ki67_ov_vs_20x_li030_spearman_rho": 0.4347443977644333,
+  "ki67_ov_vs_20x_li030_spearman_p": 0.06287026003259527,
+  "ck19_ov_bf_vs_20x_hotspot_spearman_rho": 0.7471438136528805,
+  "ck19_ov_bf_vs_20x_hotspot_spearman_p": 0.0002368635500524307,
+  "elapsed_sec": 97.43617415428162
+}

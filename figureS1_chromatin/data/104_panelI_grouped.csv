@@ -1,0 +1,49 @@
+factor,geno,set,v,null0,tfe3
+HDAC1,WT,responsive regions,1.02343383369471,1,no TFE3 action
+HDAC1,WT,responsive regions,0.91136134367874,1,no TFE3 action
+HDAC1,WT,responsive regions,1.01462995713602,1,no TFE3 action
+HDAC1,TSC LKO,responsive regions,0.964179496350129,1,TFE3 active
+HDAC1,TSC LKO,responsive regions,0.957449574517429,1,TFE3 active
+HDAC1,TSC LKO,responsive regions,1.00089988514771,1,TFE3 active
+HDAC1,TFE3 KO,responsive regions,0.875967334036672,1,no TFE3 action
+HDAC1,TFE3 KO,responsive regions,0.952738072393704,1,no TFE3 action
+HDAC1,TFE3 KO,responsive regions,1.01263128473026,1,no TFE3 action
+HDAC1,dKO,responsive regions,1.06313989946772,1,no TFE3 action
+HDAC1,dKO,responsive regions,1.02138975402913,1,no TFE3 action
+HDAC1,dKO,responsive regions,0.876349320179269,1,no TFE3 action
+HDAC1,WT,positive control,1.34434341617394,1,no TFE3 action
+HDAC1,WT,positive control,1.29734079410225,1,no TFE3 action
+HDAC1,WT,positive control,1.48653782904064,1,no TFE3 action
+HDAC1,TSC LKO,positive control,1.15664521498067,1,TFE3 active
+HDAC1,TSC LKO,positive control,1.14188008258684,1,TFE3 active
+HDAC1,TSC LKO,positive control,1.25059044400638,1,TFE3 active
+HDAC1,TFE3 KO,positive control,1.17492303185734,1,no TFE3 action
+HDAC1,TFE3 KO,positive control,1.00500036129778,1,no TFE3 action
+HDAC1,TFE3 KO,positive control,1.57444826354031,1,no TFE3 action
+HDAC1,dKO,positive control,1.28601277104628,1,no TFE3 action
+HDAC1,dKO,positive control,1.25075994533544,1,no TFE3 action
+HDAC1,dKO,positive control,1.33089881762059,1,no TFE3 action
+USF2,WT,positive control,0.508761770137166,0,no TFE3 action
+USF2,WT,positive control,0.320748177095811,0,no TFE3 action
+USF2,WT,positive control,0.871065071381107,0,no TFE3 action
+USF2,TSC LKO,positive control,0.488478589354116,0,TFE3 active
+USF2,TSC LKO,positive control,0.481057997164352,0,TFE3 active
+USF2,TSC LKO,positive control,0.367120981882882,0,TFE3 active
+USF2,TFE3 KO,positive control,0.557874262126554,0,no TFE3 action
+USF2,TFE3 KO,positive control,0.591610794375949,0,no TFE3 action
+USF2,TFE3 KO,positive control,1.08366307462409,0,no TFE3 action
+USF2,dKO,positive control,0.752249226934465,0,no TFE3 action
+USF2,dKO,positive control,0.250556663849613,0,no TFE3 action
+USF2,dKO,positive control,0.786100709560994,0,no TFE3 action
+USF2,WT,responsive regions,-0.0788873606929752,0,no TFE3 action
+USF2,WT,responsive regions,0.0352120578590696,0,no TFE3 action
+USF2,WT,responsive regions,-0.0705128330026613,0,no TFE3 action
+USF2,TSC LKO,responsive regions,0.0170653527078704,0,TFE3 active
+USF2,TSC LKO,responsive regions,0.0246193400441657,0,TFE3 active
+USF2,TSC LKO,responsive regions,-0.00553026300962478,0,TFE3 active
+USF2,TFE3 KO,responsive regions,0.0934822297817124,0,no TFE3 action
+USF2,TFE3 KO,responsive regions,0.0891947984475416,0,no TFE3 action
+USF2,TFE3 KO,responsive regions,0.244065742752684,0,no TFE3 action
+USF2,dKO,responsive regions,0.0122952399070282,0,no TFE3 action
+USF2,dKO,responsive regions,-0.143230423750442,0,no TFE3 action
+USF2,dKO,responsive regions,0.0388749868654055,0,no TFE3 action

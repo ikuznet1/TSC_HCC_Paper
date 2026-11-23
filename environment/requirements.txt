@@ -1,0 +1,21 @@
+# Core numerical, tabular, statistical, and plotting stack (Python >= 3.10)
+numpy>=1.24
+pandas>=2.0
+scipy>=1.11
+statsmodels>=0.14
+matplotlib>=3.8
+openpyxl>=3.1
+Pillow>=10.0
+pypdf>=4.0
+reportlab>=4.0
+
+# Optional: whole-slide IHC / microscopy image processing & segmentation
+# Required only when re-running upstream raw image/WSI pipelines
+# (Figure 3 Stages 0-2, Figure 5 WSI pipeline 01-04, Figure S3 WSI pipeline 01-04/06)
+opencv-python-headless>=4.8
+scikit-image>=0.22
+tifffile>=2023.7
+roifile>=2023.5
+# cellpose>=3.0
+# readlif>=0.6
+# PyMuPDF>=1.24

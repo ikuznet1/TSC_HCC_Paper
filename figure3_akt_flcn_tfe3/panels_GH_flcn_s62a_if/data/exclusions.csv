@@ -1,0 +1,5 @@
+Image,Centroid_x_px,Centroid_y_px,Reason
+DA256_AB199_2,2630,1525,audit: bright call is mostly cytoplasm; ring falls off the cell
+DA256_AB199_2,2392,1282,"audit: small dark fragment, not a whole nucleus"
+DA256_AB199_3,1244,977,"audit: fragment at cell edge, not a whole nucleus"
+DA256_AB199_alt_6,*,*,duplicate: same field as DA256_AB199_alt_5 (re-acquired; image r=0.87 at zero shift)
