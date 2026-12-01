@@ -1,7 +1,6 @@
 # Figure S1 — replication package
 
-Regenerates Figure S1 of *"Hepatocellular carcinoma due to loss of TSC is driven by TFE3 via an
-AKT:FLCN feedback loop, rather than the anabolic arm of mTORC1"* from bundled intermediates.
+Regenerates Figure S1 of *"TFE3 released from inhibition by AKT/FLCN, rather than canonical mTORC1 activity, drives TSC-deficient HCC and exposes a target for CAR-T cells"* from bundled intermediates.
 
 ```bash
 ./run.sh            # regenerate all ten panels and assemble

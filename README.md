@@ -4,7 +4,7 @@
 
 Reproducibility code and bundled intermediate source tables for:
 
-> **"TFE3, rather than the anabolic arm of mTORC1, drives TSC-deficient hepatocellular carcinoma and exposes a target for CAR-T cells"**
+> **"TFE3 released from inhibition by AKT/FLCN, rather than canonical mTORC1 activity, drives TSC-deficient HCC and exposes a target for CAR-T cells"**
 
 All scripts have been reorganized to match the current manuscript figure numbering (Figures 1–7 and Figures S1–S4), stripped of machine-specific paths, and paired with compact intermediate tables so that figure panels and statistical analyses can be regenerated directly without requiring terabyte-scale raw sequencing or whole-slide image volumes. Upstream preprocessing and raw-data ingestion scripts are retained alongside each figure with environment-variable overrides.
 
