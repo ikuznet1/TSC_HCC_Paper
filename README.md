@@ -1,5 +1,7 @@
 # TSC_HCC_Paper
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24705143.svg)](https://doi.org/10.5281/zenodo.24705143)
+
 Reproducibility code and bundled intermediate source tables for:
 
 > **"TFE3, rather than the anabolic arm of mTORC1, drives TSC-deficient hepatocellular carcinoma and exposes a target for CAR-T cells"**
@@ -47,7 +49,7 @@ To regenerate an individual figure, run `./run.sh` inside its directory (e.g. `c
 
 ## Data Availability & Raw-Data Overrides
 
-Raw sequencing reads (RNA-seq, ATAC-seq, CUT&RUN), whole-slide Aperio pathology scans (CPC35142, CPC59402), raw confocal `.lif`/`.tif` microscopy stacks, and FlowJo `.fcs` files exceed GitHub repository size limits and are deposited at GEO / FigShare / Zenodo (DOIs added upon publication).
+Source datasets, raw confocal microscopy stacks (`.lif`/`.tif`), FlowJo `.fcs`/`.wsp` files, pathology slide overviews and extracted 20× IHC tiles (CPC35142, CPC59402), uncropped western blots, processed chromatin/transcriptomics/phosphoproteomics intermediates, and a versioned snapshot of this repository are archived on Zenodo (**DOI: [10.5281/zenodo.24705143](https://doi.org/10.5281/zenodo.24705143)**). Raw sequencing reads (bulk RNA-seq, CUT&RUN, ATAC-seq) are deposited separately in NCBI GEO.
 
 Each figure's bundled `data/` directory contains the exact compact source tables or pre-computed intermediates required to reproduce all statistical tests and vector figure panels out of the box. To recompute from raw files, set the relevant environment variable documented in each figure's `README.md` (e.g., `KALLISTO_DIR`, `GENCODE_FASTA`, `CUTRUN_FRAG`, `ATAC_BAM_DIR`, `FLOW_DATA_DIR`, `MACSCOPE_BASE`).
 
