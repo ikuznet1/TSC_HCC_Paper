@@ -42,7 +42,7 @@ FIG4F_XLSX = DATA_DIR / "Fig4F_quant.xlsx"
 
 DPI = 300.0
 FS = 7.0
-FS_NS_BC = 6.0
+FS_NS_BC = 7.0
 STAR_FS_BC = 7.0
 STAR_FS_F = 10.0
 FS_NS_F = 7.0
@@ -211,12 +211,12 @@ def draw_panel_C_bar(ax, histo: pd.DataFrame) -> dict:
     ax.barh(ys, pcts, height=0.60, color=COL_BAR, edgecolor=COL_EDGE, linewidth=LW, zorder=2)
     for yi, g in enumerate(order):
         k, n = counts[g]
-        ax.text(pcts[yi] + 1.8, yi, f"{k}/{n}", va="center", ha="left", fontsize=6.0, color="#111111")
+        ax.text(pcts[yi] + 1.8, yi, f"{k}/{n}", va="center", ha="left", fontsize=FS, color="#111111")
 
     ax.set_yticks(ys)
     ax.set_yticklabels(labels)
     ax.set_ylim(-0.55, 3.55)
-    ax.set_xlim(0, 72)
+    ax.set_xlim(0, 78)
     ax.set_xticks([0, 20, 40, 60])
     ax.set_xlabel("% Hepatocellular Tumor", labelpad=2.0)
     style_clean_ax(ax)
@@ -232,9 +232,9 @@ def draw_panel_C_bar(ax, histo: pd.DataFrame) -> dict:
     p_dko_wt = fp("DKO", "WT")
 
     gap_pt = 8.0
-    add_vbracket_pt(ax, 72.0, 3.5, 0.0, 1.0, stars(p_tsc_wt), gap_pt=gap_pt)
-    add_vbracket_pt(ax, 72.0, 3.5 + gap_pt, 1.0, 2.0, stars(p_tsc_tfe3), gap_pt=gap_pt)
-    add_vbracket_pt(ax, 72.0, 3.5 + 2 * gap_pt, 1.0, 3.0, stars(p_tsc_dko), gap_pt=gap_pt)
+    add_vbracket_pt(ax, 78.0, 3.5, 0.0, 1.0, stars(p_tsc_wt), gap_pt=gap_pt)
+    add_vbracket_pt(ax, 78.0, 3.5 + gap_pt, 1.0, 2.0, stars(p_tsc_tfe3), gap_pt=gap_pt)
+    add_vbracket_pt(ax, 78.0, 3.5 + 2 * gap_pt, 1.0, 3.0, stars(p_tsc_dko), gap_pt=gap_pt)
 
     return {
         "counts_k_n": counts,

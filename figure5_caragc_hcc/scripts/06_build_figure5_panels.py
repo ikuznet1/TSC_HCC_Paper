@@ -5,11 +5,14 @@ Figure 5 (Panels B, C, E, F) — Standalone Publication Vector Panels
 Reproduces the quantitative data panels of Manuscript Figure 5 directly from
 bundled / freshly computed tabular outputs (no MacScope WSI server required):
   - Panel B: In vivo caRagC CLEAR-gene qPCR (outputs/per_mouse_dCt.csv)
-  - Panel C: Corrected vv061 endpoints — AFP, liver/body %, % HCC (audit-verified
-             corrections for mouse #4618 '28,3' -> 28.3 g and #4435 necrotic HCC)
+  - Panel C: Corrected vv061 endpoints — AFP, liver/body %, and % HCC with
+             aligned 2x2 contingency table (9+/6- vs 12+/17-; one-tailed
+             Pearson chi-square p = 0.12) incorporating audit-verified
+             corrections for mouse #4618 ('28,3' -> 28.3 g) and #4435 necrotic HCC
   - Panel E: Per-mouse whole-slide viable pS6 intensity (n=12 vs n=26; MW p=0.081)
   - Panel F: +/-20% and +/-15% TOST equivalence forest plot across 5 specifications
 
+All non-superscript text is >= 7.0 pt (Cell Press guidelines).
 Run after scripts/01..03 and scripts/05_ps6_stats_equivalence.py (enforced by run.sh).
 """
 from __future__ import annotations
@@ -21,6 +24,7 @@ from pathlib import Path
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+from matplotlib.transforms import ScaledTranslation, blended_transform_factory
 import numpy as np
 import pandas as pd
 from scipy import stats
@@ -34,7 +38,7 @@ PANEL_DIR.mkdir(parents=True, exist_ok=True)
 
 DPI = 300.0
 FS = 7.0
-FS_SMALL = 6.2
+FS_SMALL = 7.0
 STAR_FS = 9.0
 LW = 0.75
 
@@ -128,11 +132,20 @@ def draw_panel_B(ax, qpcr_df: pd.DataFrame) -> None:
     ax.set_ylabel("Relative expression (a.u.)", labelpad=2)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
-    ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.17),
+    ax.legend(frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.105),
               ncol=2, handlelength=0.9, handletextpad=0.35, columnspacing=0.9, fontsize=FS_SMALL)
 
 
-def draw_panel_C_sub(ax, ylabel: str, kind: str, groups: list, pval: float) -> None:
+def draw_panel_C_sub(
+    ax,
+    ylabel: str,
+    kind: str,
+    groups: list,
+    pval: float,
+    pval_label: str | None = None,
+    counts_2x2: tuple[tuple[int, int], tuple[int, int]] | None = None,
+    table_drop_pt: float = 30.5,
+) -> None:
     xs = np.array([0.0, 1.0])
     if kind == "violin":
         top = max(g.max() for g in groups)
@@ -159,19 +172,60 @@ def draw_panel_C_sub(ax, ylabel: str, kind: str, groups: list, pval: float) -> N
 
     y_top = max(lim, y_line * 1.15)
     ax.plot([0, 1], [y_line, y_line], color="k", lw=LW, clip_on=False)
-    s = stars(pval)
-    ax.text(0.5, y_line + (0.015 if s != "ns" else 0.03) * y_top, s,
-            ha="center", va="bottom",
-            fontsize=STAR_FS if s != "ns" else FS_SMALL, clip_on=False)
+    if pval_label is not None:
+        ax.text(0.5, y_line + 0.03 * y_top, pval_label,
+                ha="center", va="bottom", fontsize=FS, color=COL_DARK, clip_on=False)
+    else:
+        s = stars(pval)
+        ax.text(0.5, y_line + (0.015 if s != "ns" else 0.03) * y_top, s,
+                ha="center", va="bottom",
+                fontsize=STAR_FS if s != "ns" else FS, clip_on=False)
+
     ax.set_xlim(-0.55, 1.55)
     ax.set_ylim(0, y_top)
     ax.set_yticks(ticks)
     ax.set_xticks(xs)
-    ax.set_xticklabels([LKO_LAB, CAR_LAB], rotation=40, ha="right", rotation_mode="anchor", fontsize=FS_SMALL)
-    ax.tick_params(axis="x", length=0, pad=2)
     ax.set_ylabel(ylabel, labelpad=1.5)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
+
+    if counts_2x2 is not None:
+        ax.set_xticklabels([])
+        ax.tick_params(axis="x", length=0, pad=0)
+        (cre_pos, cre_neg), (car_pos, car_neg) = counts_2x2
+        fig = ax.figure
+        base_t = blended_transform_factory(ax.transData, ax.transAxes)
+
+        def pt_below(dy_pt: float):
+            return base_t + ScaledTranslation(0.0, -dy_pt / 72.0, fig.dpi_scale_trans)
+
+        y_top_pt, y_r1_pt, y_mid_pt, y_r2_pt, y_bot_pt = 5.0, 10.5, 16.0, 21.5, 27.0
+        x_lbl, x_rule_l, x_rule_r = -0.56, -1.62, 1.48
+        for yp, col_r in [(y_top_pt, "#333333"), (y_mid_pt, "#BBBBBB"), (y_bot_pt, "#333333")]:
+            ax.plot([x_rule_l, x_rule_r], [0.0, 0.0], color=col_r, lw=LW,
+                    transform=pt_below(yp), clip_on=False)
+        ax.text(x_lbl, 0.0, "HCC+", ha="right", va="center", fontsize=FS,
+                color=COL_DARK, transform=pt_below(y_r1_pt), clip_on=False)
+        ax.text(0.0, 0.0, str(cre_pos), ha="center", va="center", fontsize=FS,
+                color=COL_DARK, transform=pt_below(y_r1_pt), clip_on=False)
+        ax.text(1.0, 0.0, str(car_pos), ha="center", va="center", fontsize=FS,
+                color=COL_DARK, transform=pt_below(y_r1_pt), clip_on=False)
+        ax.text(x_lbl, 0.0, "HCC\u2212", ha="right", va="center", fontsize=FS,
+                color=COL_DARK, transform=pt_below(y_r2_pt), clip_on=False)
+        ax.text(0.0, 0.0, str(cre_neg), ha="center", va="center", fontsize=FS,
+                color=COL_DARK, transform=pt_below(y_r2_pt), clip_on=False)
+        ax.text(1.0, 0.0, str(car_neg), ha="center", va="center", fontsize=FS,
+                color=COL_DARK, transform=pt_below(y_r2_pt), clip_on=False)
+
+        for xval, lab in zip(xs, [LKO_LAB, CAR_LAB]):
+            ax.text(
+                xval, 0.0, lab, rotation=40, ha="right", va="top",
+                rotation_mode="anchor", fontsize=FS, color="black",
+                transform=pt_below(table_drop_pt + 2.0), clip_on=False,
+            )
+    else:
+        ax.set_xticklabels([LKO_LAB, CAR_LAB], rotation=40, ha="right", rotation_mode="anchor", fontsize=FS)
+        ax.tick_params(axis="x", length=0, pad=2)
 
 
 def draw_panel_E(ax, df38: pd.DataFrame) -> None:
@@ -229,7 +283,7 @@ def draw_panel_F(ax, summary: dict, tost_df: pd.DataFrame) -> None:
                 float(nt_s["tost_welch"]["rel_20pct"]["p_tost"]))
 
     entries = [
-        ("Viable pS6 (n=38)", *row_from_tost("all_n38", "viable_dab_mean_ge015")),
+        ("Viable tissue pS6 (n=38)", *row_from_tost("all_n38", "viable_dab_mean_ge015")),
         ("Whole-liver med (n=37)", *row_from_tost("excl_4433_n37", "dab_od_median")),
         ("Non-tumor only (n=19)", *nt_entry),
         ("Tray + tumor OLS (n=38)", *ols_entry),
@@ -248,16 +302,15 @@ def draw_panel_F(ax, summary: dict, tost_df: pd.DataFrame) -> None:
         ax.plot([lo90, hi90], [y, y], color=COL_CAR, lw=2.3, solid_capstyle="butt", zorder=3)
         ax.scatter([est], [y], s=18, facecolor=COL_CAR, edgecolor="white", linewidths=0.55, zorder=4)
         p_txt = "p < 0.001" if pt < 0.001 else f"p = {pt:.3f}"
-        ax.text(22.2, y, p_txt, va="center", ha="left", fontsize=5.8, color=COL_DARK)
+        ax.text(22.2, y, p_txt, va="center", ha="left", fontsize=FS, color=COL_DARK)
 
     ax.set_yticks(ys)
-    ax.set_yticklabels([e[0] for e in entries], fontsize=6.0)
-    ax.set_xlim(-23, 36)
+    ax.set_yticklabels([e[0] for e in entries], fontsize=FS)
+    ax.set_xlim(-23, 41)
     ax.set_xticks([-20, -10, 0, 10, 20])
     ax.set_ylim(-0.65, len(entries) - 0.30)
-    ax.set_xlabel("% diff (+caRagC \u2212 TSC$^{\\mathrm{LKO}}$)  |  Thick: 90% CI (TOST), Thin: 95% CI",
-                  fontsize=FS_SMALL, labelpad=2.5)
-    ax.set_title("pS6 equivalence (\u00b120% TOST)", fontsize=6.5, fontweight="bold", color=COL_DARK, pad=4)
+    ax.set_xlabel("% diff (+caRagC \u2212 TSC$^{\\mathrm{LKO}}$)", fontsize=FS, labelpad=2.5)
+    ax.set_title("pS6 equivalence (\u00b120% TOST)", fontsize=7.5, fontweight="bold", color=COL_DARK, pad=4)
     ax.spines["top"].set_visible(False)
     ax.spines["right"].set_visible(False)
 
@@ -286,12 +339,15 @@ def main() -> None:
 
     hcc_cre_pos = int(tum_df.loc[tum_df["treatment"] == "cre", "tumor"].sum())
     hcc_cre_tot = int((tum_df["treatment"] == "cre").sum())
+    hcc_cre_neg = hcc_cre_tot - hcc_cre_pos
     hcc_car_pos = int(tum_df.loc[tum_df["treatment"] == "cre+caRagC", "tumor"].sum())
     hcc_car_tot = int((tum_df["treatment"] == "cre+caRagC").sum())
-    p_hcc = float(stats.fisher_exact([
-        [hcc_cre_pos, hcc_cre_tot - hcc_cre_pos],
-        [hcc_car_pos, hcc_car_tot - hcc_car_pos],
-    ])[1])
+    hcc_car_neg = hcc_car_tot - hcc_car_pos
+
+    tab_hcc = np.array([[hcc_cre_pos, hcc_cre_neg], [hcc_car_pos, hcc_car_neg]])
+    chi2_stat, p_hcc_chi2_2tail, _, _ = stats.chi2_contingency(tab_hcc, correction=False)
+    p_hcc_chi2_1tail = float(p_hcc_chi2_2tail / 2.0)
+    p_hcc_fisher_2tail = float(stats.fisher_exact(tab_hcc)[1])
 
     q_df = pd.read_csv(DATA_PS6 / "ps6_quant_per_slide.csv")
     df38 = q_df[~q_df["exclude_flag"]].copy()
@@ -299,20 +355,36 @@ def main() -> None:
     tost_df = pd.read_csv(OUT_PS6 / "ps6_tost_and_tests_table.csv")
     summary = json.load(open(OUT_PS6 / "ps6_stats_summary.json"))
 
-    fb = plt.figure(figsize=(2.5, 2.0), facecolor="white")
+    fb = plt.figure(figsize=(2.6, 2.0), facecolor="white")
     ax = fb.add_axes([0.22, 0.24, 0.74, 0.68])
     draw_panel_B(ax, qpcr_df)
     fb.savefig(PANEL_DIR / "Fig5B_qPCR.pdf", dpi=DPI)
     plt.close(fb)
 
-    fc = plt.figure(figsize=(2.6, 2.0), facecolor="white")
-    for idx, (yl, kd, grps, pv) in enumerate([
-        ("AFP (ng/mL)", "violin", [afp_cre, afp_car], p_afp),
-        ("liver/body (%)", "violin", [lp_cre, lp_car], p_lp),
-        ("% HCC", "bar", [100 * hcc_cre_pos / hcc_cre_tot, 100 * hcc_car_pos / hcc_car_tot], p_hcc),
+    table_drop_pt = 30.5
+    fc_h = 2.10
+    fc = plt.figure(figsize=(3.05, fc_h), facecolor="white")
+    c_bot_f = 0.24
+    c_h_f = 0.66
+    c3_drop_f = (table_drop_pt / 72.0) / fc_h
+    for idx, (yl, kd, grps, pv, plab, c22) in enumerate([
+        ("AFP (ng/mL)", "violin", [afp_cre, afp_car], p_afp, None, None),
+        ("liver/body (%)", "violin", [lp_cre, lp_car], p_lp, None, None),
+        (
+            "% HCC",
+            "bar",
+            [100 * hcc_cre_pos / hcc_cre_tot, 100 * hcc_car_pos / hcc_car_tot],
+            p_hcc_chi2_1tail,
+            f"p = {p_hcc_chi2_1tail:.2f}",
+            ((hcc_cre_pos, hcc_cre_neg), (hcc_car_pos, hcc_car_neg)),
+        ),
     ]):
-        ax = fc.add_axes([0.16 + idx * 0.295, 0.24, 0.19, 0.66])
-        draw_panel_C_sub(ax, yl, kd, grps, pv)
+        if idx < 2:
+            ax = fc.add_axes([0.19 + idx * 0.26, c_bot_f, 0.16, c_h_f])
+        else:
+            ax = fc.add_axes([0.75, c_bot_f + c3_drop_f, 0.21, c_h_f - c3_drop_f])
+        draw_panel_C_sub(ax, yl, kd, grps, pv, pval_label=plab, counts_2x2=c22,
+                         table_drop_pt=table_drop_pt)
     fc.savefig(PANEL_DIR / "Fig5C_vv061_endpoints.pdf", dpi=DPI)
     plt.close(fc)
 
@@ -322,15 +394,20 @@ def main() -> None:
     fe.savefig(PANEL_DIR / "Fig5E_pS6_quant.pdf", dpi=DPI)
     plt.close(fe)
 
-    ff = plt.figure(figsize=(4.2, 1.85), facecolor="white")
+    ff = plt.figure(figsize=(4.4, 1.85), facecolor="white")
     ax = ff.add_axes([0.38, 0.24, 0.58, 0.62])
     draw_panel_F(ax, summary, tost_df)
     ff.savefig(PANEL_DIR / "Fig5F_TOST_forest.pdf", dpi=DPI)
     plt.close(ff)
 
-    print(f"[Fig5C] AFP p={p_afp:.4f} (n={len(afp_cre)} vs {len(afp_car)}) | "
-          f"liver/body p={p_lp:.4f} (n={len(lp_cre)} vs {len(lp_car)}) | "
-          f"HCC {hcc_cre_pos}/{hcc_cre_tot} vs {hcc_car_pos}/{hcc_car_tot} Fisher p={p_hcc:.4f}")
+    print(
+        f"[Fig5C] AFP MW p={p_afp:.4f} (n={len(afp_cre)} vs {len(afp_car)}) | "
+        f"liver/body MW p={p_lp:.4f} (n={len(lp_cre)} vs {len(lp_car)}) | "
+        f"HCC {hcc_cre_pos}/{hcc_cre_tot} ({hcc_cre_pos}+/{hcc_cre_neg}-) vs "
+        f"{hcc_car_pos}/{hcc_car_tot} ({hcc_car_pos}+/{hcc_car_neg}-) | "
+        f"Pearson chi2={chi2_stat:.4f}, 1-tail p={p_hcc_chi2_1tail:.4f}, "
+        f"2-tail p={p_hcc_chi2_2tail:.4f} | Fisher 2-tail p={p_hcc_fisher_2tail:.4f}"
+    )
     print(f"[saved] Standalone Figure 5 vector panels -> {PANEL_DIR}")
 
 

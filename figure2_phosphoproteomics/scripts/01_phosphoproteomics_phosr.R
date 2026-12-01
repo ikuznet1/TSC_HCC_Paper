@@ -13,7 +13,7 @@
 #     https://ftp.ebi.ac.uk/pub/databases/gencode/Gencode_mouse/release_M36/gencode.vM36.pc_translations.fa.gz
 #
 # Bug fixes vs. legacy Figure_5.r:
-#   - Replaced all hardcoded /Users/ikuz paths with script-relative paths.
+#   - Replaced all hardcoded local paths with script-relative paths.
 #   - Fixed variable-name typo `geneSet` -> `geneset` in pathway enrichment block.
 # ==============================================================================
 

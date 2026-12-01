@@ -2,7 +2,7 @@
 
 Reproducibility code and bundled intermediate source tables for:
 
-> **"Hepatocellular carcinoma due to loss of TSC is driven by TFE3 via an AKT:FLCN feedback loop rather than by the anabolic arm of mTORC1"**
+> **"TFE3, rather than the anabolic arm of mTORC1, drives TSC-deficient hepatocellular carcinoma and exposes a target for CAR-T cells"**
 
 All scripts have been reorganized to match the current manuscript figure numbering (Figures 1–7 and Figures S1–S4), stripped of machine-specific paths, and paired with compact intermediate tables so that figure panels and statistical analyses can be regenerated directly without requiring terabyte-scale raw sequencing or whole-slide image volumes. Upstream preprocessing and raw-data ingestion scripts are retained alongside each figure with environment-variable overrides.
 
@@ -31,9 +31,9 @@ To regenerate an individual figure, run `./run.sh` inside its directory (e.g. `c
 |---|---|---|---|---|---|
 | **Figure 1** | `figure1_rnaseq/` | 1C (PCA), 1D (GO), 1E (CLEAR volcanoes), 1F (ChEA) | R, Bash | `txi_kallisto.rds` + DE tables (`data/`) | FASTQs (`00_preprocess_trimmomatic_kallisto.sh`) / `KALLISTO_DIR` |
 | **Figure 2** | `figure2_phosphoproteomics/` | 2A (PCA), 2B (volcano), 2C (kinase-substrate heatmap), 2D (AKT vs mTOR density) | R | Proteome Discoverer peptides + UniProt map (`data/`) | GENCODE vM36 FASTA (`GENCODE_FASTA`) |
-| **Figure 3** | `figure3_akt_flcn_tfe3/` | 3G–H (FLCN WT vs S62A GFP-TFE3 IF), 3J–K (SC79 endogenous TFE3 IF) | Python | Per-cell measurements & exclusions (`data/`) | Raw `.tif` / `.lif` confocal images (`RAW_IMG_DIR`, `SC79_LIF_PATH`) |
+| **Figure 3** | `figure3_akt_flcn_tfe3/` | 3G–H (FLCN WT vs S62A GFP-TFE3 IF, incl. broken y-axis 3H), 3J–K (SC79 endogenous TFE3 IF) | Python | Per-cell measurements & exclusions (`data/`) | Raw `.tif` / `.lif` confocal images (`RAW_IMG_DIR`, `SC79_LIF_PATH`) |
 | **Figure 4** | `figure4_tfe3_necessity_hcc/` | 4B (plasma ALT/AFP), 4C (% hepatocellular tumor), 4F (pS6K/S6K WB quant) | R, Python | `vv011` key, CPC19000 histopathology, ELISA & WB tables | Blinded Aperio WSIs (see Figure S3) |
-| **Figure 5** | `figure5_caragc_hcc/` | 5B (CLEAR qPCR), 5C (AFP, liver/body %, % HCC), 5E–F (pS6 IHC & ±20% TOST) | Python | qPCR, ELISA, mouse weight/tumor tables, CPC59402 slide/tile metrics | Raw Aperio WSIs via `05_ihc_wsi_pipeline/` |
+| **Figure 5** | `figure5_caragc_hcc/` | 5B (CLEAR qPCR), 5C (AFP, liver/body %, % HCC + 2×2 table & one-tailed χ²), 5E–F (pS6 IHC & ±20% TOST) | Python | qPCR, ELISA, mouse weight/tumor tables, CPC59402 slide/tile metrics | Raw Aperio WSIs via `05_ihc_wsi_pipeline/` |
 | **Figure 6** | `figure6_human_hcc/` | 6C–F (TCGA RPPA proteomics/phospho), 6G–H (TCGA/CLCA RNA-seq ChEA & volcanoes) | R | TCGA-LIHC & CLCA driver summary tables (`data/`) | cBioPortal / TCGA-LIHC / CLCA source tables |
 | **Figure 7** | `figure7_gpnmb_cart/` | 7A (GPNMB surface flow cytometry), 7C (xCELLigence CAR-T killing curves) | R | Donor 1 & Donor 2 xCELLigence CSVs (`data/`) | FlowJo `.wsp`/`.fcs` files (`FLOW_DATA_DIR`) |
 | **Figure S1** | `figureS1_chromatin/` | S1A–I (CUT&RUN H3K27ac/H3K4me3/USF2/HDAC1, ATAC-seq, RNA-seq integration) | R, Python | Full cached intermediates (`data/`, ~13 MB) | Raw CUT&RUN fragment BEDs, ATAC BAMs, Kallisto counts |
@@ -69,8 +69,9 @@ Verified on:
 3. **Fixed verified bugs & portability issues:**
    - **Figure 1:** Fixed `dKO.vs.TSC` `padj` NA filter and non-CLEAR volcano legend label.
    - **Figure 2:** Fixed `geneSet` variable typo in Reactome pathway block.
-   - **Figure 4:** Replaced legacy `Figure_4.R` with the bug-fixed implementation resolving mouse `747B` ID collapse (`n = 55`, dKO `2/14 = 14.3%`), post-sac PCR genotype verification for mouse `#741 -> WT`, ALT `1:200` dilution scaling, and Panel F axis label/ticks.
-   - **Figure 5:** Applied verified data-audit corrections for mouse `#4618` body weight (`"28,3"` → `28.3 g`) and `#4435` verified necrotic HCC.
+   - **Figure 3:** Added standalone broken y-axis (`0–2.15 // 2.35–5.15`) plot script for Panel 3H (`05_plot_fig3H_broken_axis.py`) resolving the 0–2 range while retaining both FLCN WT outliers.
+   - **Figure 4:** Replaced legacy `Figure_4.R` with the bug-fixed implementation resolving mouse `747B` ID collapse (`n = 55`, dKO `2/14 = 14.3%`), post-sac PCR genotype verification for mouse `#741 -> WT`, ALT `1:200` dilution scaling, Panel F axis label/ticks, and `>= 7 pt` publication typography.
+   - **Figure 5:** Applied verified data-audit corrections for mouse `#4618` body weight (`"28,3"` → `28.3 g`) and `#4435` verified necrotic HCC, added the Panel 5C 2×2 HCC contingency table (`9/6` vs `12/17`) with one-tailed Pearson χ² (`p = 0.12`), and standardized `>= 7 pt` typography across all panels.
    - **Figure 6:** Fixed syntax error (missing `+`) in AKT RPPA phosphosite mean calculation and seeded Monte Carlo ratio bootstraps.
    - **Figure 7:** Fixed redundant `rep(d$Time, 5)` row recycling and Donor 2 `dil4` SE column reference (`d1$X05_1_STD` → `d2$X05_1_STD`).
    - **All figures:** Replaced all hardcoded local user paths with script-relative paths and environment variables.
