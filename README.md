@@ -62,22 +62,6 @@ Verified on:
 
 ---
 
-## Changelog vs. Initial Upload (December 2025)
-
-1. **Aligned with revised manuscript structure:** Remapped legacy script numbering (`Figure_2.r` → Figure 6, `Figure_3.R` → Figure 1, `Figure_5.r` → Figure 2), removed scripts for analyses dropped from the manuscript (legacy in vivo CRISPR screen `Figure_1.R` and Seq-Scope spatial transcriptomics `Figure_S3.r`), and removed `.DS_Store`.
-2. **Added previously missing reproducibility packages:** Migrated the complete self-contained `figureS1_chromatin/` replication package (superseding the legacy 11k-line `Figure_S1.r`), Figure 3 automated IF quantification pipelines (3G–H & 3J–K), Figure 5 `caRagC` qPCR/AFP/pS6 IHC & TOST equivalence suite, Figure 7 GPNMB/CAR-T script, Figure S2 MATLAB scripts, Figure S3 5-stain IHC reanalysis, and Figure S4 signature extraction.
-3. **Fixed verified bugs & portability issues:**
-   - **Figure 1:** Fixed `dKO.vs.TSC` `padj` NA filter and non-CLEAR volcano legend label.
-   - **Figure 2:** Fixed `geneSet` variable typo in Reactome pathway block.
-   - **Figure 3:** Added standalone broken y-axis (`0–2.15 // 2.35–5.15`) plot script for Panel 3H (`05_plot_fig3H_broken_axis.py`) resolving the 0–2 range while retaining both FLCN WT outliers.
-   - **Figure 4:** Replaced legacy `Figure_4.R` with the bug-fixed implementation resolving mouse `747B` ID collapse (`n = 55`, dKO `2/14 = 14.3%`), post-sac PCR genotype verification for mouse `#741 -> WT`, ALT `1:200` dilution scaling, Panel F axis label/ticks, and `>= 7 pt` publication typography.
-   - **Figure 5:** Applied verified data-audit corrections for mouse `#4618` body weight (`"28,3"` → `28.3 g`) and `#4435` verified necrotic HCC, added the Panel 5C 2×2 HCC contingency table (`9/6` vs `12/17`) with one-tailed Pearson χ² (`p = 0.12`), and standardized `>= 7 pt` typography across all panels.
-   - **Figure 6:** Fixed syntax error (missing `+`) in AKT RPPA phosphosite mean calculation and seeded Monte Carlo ratio bootstraps.
-   - **Figure 7:** Fixed redundant `rep(d$Time, 5)` row recycling and Donor 2 `dil4` SE column reference (`d1$X05_1_STD` → `d2$X05_1_STD`).
-   - **All figures:** Replaced all hardcoded local user paths with script-relative paths and environment variables.
-
----
-
 ## License
 
 This repository is released under the [MIT License](LICENSE).
