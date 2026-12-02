@@ -21,7 +21,7 @@ bioc_pkgs <- c(
   "GenomicRanges", "Biostrings", "Rsamtools", "edgeR",
   "TxDb.Mmusculus.UCSC.mm10.knownGene", "org.Mm.eg.db", "BSgenome.Mmusculus.UCSC.mm10"
   # Optional Figure 7 FlowJo parsing (only if FLOW_DATA_DIR is set):
-  # "CytoML", "flowWorkspace"
+  # "flowCore", "CytoML", "flowWorkspace"
 )
 
 install_missing <- function(pkgs, installer) {

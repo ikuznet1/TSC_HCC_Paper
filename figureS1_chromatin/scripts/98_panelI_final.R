@@ -31,8 +31,7 @@ set.seed(20260810)                 # ANALYSIS_OK[seed]: matched-control resampli
 ROOT <- Sys.getenv("FIGS1_ROOT")
 if (!nzchar(ROOT)) stop("FIGS1_ROOT is not set - run this through ./run.sh, not directly")
 OUT  <- file.path(ROOT, "data")
-VOL  <- Sys.getenv("TSC_VOLUME", head(c(Sys.glob("/Volumes/TSC_ATAC*"), "/Volumes/TSC_ATAC"), 1))
-FRAG <- Sys.getenv("CUTRUN_FRAG", file.path(VOL, "CUTRUN_reanalysis", "frag"))
+FRAG <- Sys.getenv("CUTRUN_FRAG", "")
 PK   <- file.path(OUT,"tf_peaks"); GN <- BSgenome.Mmusculus.UCSC.mm10; STD <- as.character(1:19)
 MAXLEN <- 120L; HALF <- 50L        # ANALYSIS_OK[threshold]: sub-nucleosomal fragments, footprint-sized
                                    # window; scripts 88 and 90 show results flat across 80-150 / 50-150
@@ -40,43 +39,48 @@ MOUSE <- c("1706","1749","1750","1747","1748","1755","1741","1746","1751","1708"
 GENO  <- setNames(rep(c("WT","TSC LKO","TFE3 KO","dKO"), each=3), MOUSE)
 WORDS <- c(Ebox="CACGTG", cpg1="GACGTC", cpg2="TCCGGA")   # all palindromic, 4/6 GC, central CpG
 
-k  <- readRDS(file.path(OUT,"33_res.rds"))[["H3K27Ac_TSC_WT"]]; tb <- k$tab
-gi <- which(tb$FDR < 0.1 & tb$logFC > 0); ui <- which(tb$FDR > 0.5)
-gg <- genes(TxDb.Mmusculus.UCSC.mm10.knownGene)
-seqlevelsStyle(gg) <- "NCBI"; gg <- gg[seqnames(gg) %in% STD]
-prom <- resize(resize(gg,1,fix="start"), 2000, fix="center")
-pg <- countOverlaps(k$gr[gi], prom) > 0; pu <- countOverlaps(k$gr[ui], prom) > 0
-br <- quantile(tb$logCPM[c(gi,ui)], seq(0,1,length.out=11)); br[1] <- -Inf; br[11] <- Inf
-dg <- cut(tb$logCPM[gi], br, labels=FALSE); du <- cut(tb$logCPM[ui], br, labels=FALSE)
-sel <- unlist(lapply(1:10, function(d) unlist(lapply(c(TRUE,FALSE), function(pp){
-  w <- sum(dg==d & pg==pp, na.rm=TRUE); pool <- which(du==d & pu==pp)
-  if (!w || !length(pool)) return(integer(0)); sample(pool, min(w*3, length(pool))) }))))
-GAIN <- k$gr[gi]; MATCH <- k$gr[ui][sel]
-px <- fread(file.path(PK,"USF2_peaks.narrowPeak"), select=1:10)
-setnames(px, c("chr","start","end","name","score","strand","fc","p","q","summit"))
-px[, chr := sub("^chr","",chr)]; px <- px[chr %in% STD][order(-fc)]
-pq <- px[seq_len(ceiling(.N/5))]
-BOUND <- GRanges(pq$chr, IRanges(pq$start+pq$summit+1L-150L, pq$start+pq$summit+150L))
-
-word_sites <- function(regions, word){
-  r <- regions; seqlevels(r) <- paste0("chr", seqlevels(r))
-  s <- getSeq(GN, r); h <- vmatchPattern(word, s); idx <- rep(seq_along(h), lengths(h))
-  if (!length(idx)) return(GRanges())
-  ctr <- start(r)[idx] + unlist(lapply(h, start)) + nchar(word)/2 - 1L
-  unique(GRanges(sub("^chr","",as.character(seqnames(r)[idx])), IRanges(ctr-HALF, ctr+HALF))) }
-SETS <- list()
-for (nm in names(WORDS)) for (st in c("bound","gained","matched"))
-  SETS[[paste(nm,st,sep="_")]] <- word_sites(switch(st, bound=BOUND, gained=GAIN, matched=MATCH),
-                                             WORDS[[nm]])
-cat("site counts:\n"); for (nm in names(SETS)) cat(sprintf("  %-14s %6d\n", nm, length(SETS[[nm]])))
-BP <- sapply(SETS, function(s) sum(as.numeric(width(s))))
-
-fname <- function(t,m){
-  cand <- switch(t, USF2=sprintf("USF2s%s",m), IGG=sprintf("IGGs%s",m))
-  f <- file.path(FRAG, paste0(cand,".frag.bed.gz")); f <- f[file.exists(f)]
-  if (length(f)) f[1] else NA_character_ }
 CACHE <- file.path(OUT,"98_densities.csv")
-if (file.exists(CACHE)) { D <- fread(CACHE) } else {
+if (file.exists(CACHE)) {
+  D <- fread(CACHE)
+  cat("  reusing cached data/98_densities.csv\n")
+} else {
+  if (!nzchar(FRAG) || !dir.exists(FRAG))
+    stop("Cache data/98_densities.csv is absent; set CUTRUN_FRAG to recompute from fragment BEDs.")
+  k  <- readRDS(file.path(OUT,"33_res.rds"))[["H3K27Ac_TSC_WT"]]; tb <- k$tab
+  gi <- which(tb$FDR < 0.1 & tb$logFC > 0); ui <- which(tb$FDR > 0.5)
+  gg <- genes(TxDb.Mmusculus.UCSC.mm10.knownGene)
+  seqlevels(gg) <- sub("^chr", "", seqlevels(gg)); gg <- gg[seqnames(gg) %in% STD]
+  prom <- resize(resize(gg,1,fix="start"), 2000, fix="center")
+  pg <- countOverlaps(k$gr[gi], prom) > 0; pu <- countOverlaps(k$gr[ui], prom) > 0
+  br <- quantile(tb$logCPM[c(gi,ui)], seq(0,1,length.out=11)); br[1] <- -Inf; br[11] <- Inf
+  dg <- cut(tb$logCPM[gi], br, labels=FALSE); du <- cut(tb$logCPM[ui], br, labels=FALSE)
+  sel <- unlist(lapply(1:10, function(d) unlist(lapply(c(TRUE,FALSE), function(pp){
+    w <- sum(dg==d & pg==pp, na.rm=TRUE); pool <- which(du==d & pu==pp)
+    if (!w || !length(pool)) return(integer(0)); sample(pool, min(w*3, length(pool))) }))))
+  GAIN <- k$gr[gi]; MATCH <- k$gr[ui][sel]
+  px <- fread(file.path(PK,"USF2_peaks.narrowPeak"), select=1:10)
+  setnames(px, c("chr","start","end","name","score","strand","fc","p","q","summit"))
+  px[, chr := sub("^chr","",chr)]; px <- px[chr %in% STD][order(-fc)]
+  pq <- px[seq_len(ceiling(.N/5))]
+  BOUND <- GRanges(pq$chr, IRanges(pq$start+pq$summit+1L-150L, pq$start+pq$summit+150L))
+
+  word_sites <- function(regions, word){
+    r <- regions; seqlevels(r) <- paste0("chr", seqlevels(r))
+    s <- getSeq(GN, r); h <- vmatchPattern(word, s); idx <- rep(seq_along(h), lengths(h))
+    if (!length(idx)) return(GRanges())
+    ctr <- start(r)[idx] + unlist(lapply(h, start)) + nchar(word)/2 - 1L
+    unique(GRanges(sub("^chr","",as.character(seqnames(r)[idx])), IRanges(ctr-HALF, ctr+HALF))) }
+  SETS <- list()
+  for (nm in names(WORDS)) for (st in c("bound","gained","matched"))
+    SETS[[paste(nm,st,sep="_")]] <- word_sites(switch(st, bound=BOUND, gained=GAIN, matched=MATCH),
+                                               WORDS[[nm]])
+  cat("site counts:\n"); for (nm in names(SETS)) cat(sprintf("  %-14s %6d\n", nm, length(SETS[[nm]])))
+  BP <- sapply(SETS, function(s) sum(as.numeric(width(s))))
+
+  fname <- function(t,m){
+    cand <- switch(t, USF2=sprintf("USF2s%s",m), IGG=sprintf("IGGs%s",m))
+    f <- file.path(FRAG, paste0(cand,".frag.bed.gz")); f <- f[file.exists(f)]
+    if (length(f)) f[1] else NA_character_ }
   rows <- list()
   for (t in c("USF2","IGG")) for (m in MOUSE){
     f <- fname(t,m); if (is.na(f)) next
@@ -112,7 +116,6 @@ S <- rbind(
   rep1(X[set=="gained" & state=="TFE3-active", excess], "USF2 at gained-region E-boxes (TFE3-active)"))
 cat("\n== paired E-box excess over CpG-matched control words, within animal ==\n")
 print(S[, .(what, n, excess=round(excess,3), lo=round(lo,3), hi=round(hi,3), p=signif(p,2))])
-fwrite(S, file.path(OUT,"98_panelI_summary.csv"))
 pos <- S[1, excess]; neg <- S[2]
 cat(sprintf("\n== power bound, both terms on the same CpG-matched null ==\n"))
 cat(sprintf("  positive control %+.3f ; gained %+.3f [%+.3f, %+.3f]\n",

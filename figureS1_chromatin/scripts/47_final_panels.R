@@ -21,7 +21,6 @@ suppressPackageStartupMessages({
 })
 # --- portable paths -------------------------------------------------------------------------------
 
-VOL  <- Sys.getenv("TSC_VOLUME", head(c(Sys.glob("/Volumes/TSC_ATAC*"), "/Volumes/TSC_ATAC"), 1))
 # FIGS1_ROOT is set by run.sh. Every path below is relative to it so the package runs anywhere.
 ROOT <- Sys.getenv("FIGS1_ROOT")
 if (!nzchar(ROOT)) stop("FIGS1_ROOT is not set - run this through ./run.sh, not directly")
@@ -29,7 +28,7 @@ source(file.path(ROOT, "scripts", "_theme_S1.R"))
 set.seed(20260809)                 # ANALYSIS_OK[seed]: even thinning of sorted rows
 OUT  <- file.path(ROOT, "data")
 FIG  <- file.path(ROOT, "figures")
-FRAG <- Sys.getenv("CUTRUN_FRAG", file.path(VOL, "CUTRUN_reanalysis", "frag"))
+FRAG <- Sys.getenv("CUTRUN_FRAG", "")
 MOUSE <- c("1706","1749","1750","1747","1748","1755","1741","1746","1751","1708","1744","1754")
 GENO  <- rep(c("WT","TSC","TFE3","dKO"), each=3)
 GORD <- c("WT","TSC","TFE3","dKO"); GLAB <- S1_GLAB
@@ -52,7 +51,9 @@ RATCACHE <- file.path(OUT, "47_gained_unchanged_ratio.csv")
 rows <- list()
 if (file.exists(RATCACHE)) {
   cat("  reusing cached gained:unchanged ratios\n")
-} else
+} else {
+if (!nzchar(FRAG) || !dir.exists(FRAG))
+  stop("Cache data/47_gained_unchanged_ratio.csv is missing; set CUTRUN_FRAG to recompute from fragment BEDs.")
 for (mk in c("H3K27Ac","H3K4me3")){
   k <- RES[[paste0(mk,"_TSC_WT")]]; tb <- k$tab
   gain <- tb$FDR < 0.1 & tb$logFC > 0
@@ -63,6 +64,7 @@ for (mk in c("H3K27Ac","H3K4me3")){
     sum(countOverlaps(k$gr[idx], g))/sum(as.numeric(width(k$gr[idx]))) })
   rows[[mk]] <- data.table(mark=lab_of(mk), mouse=MOUSE[have], geno=GENO[have],
                            ratio=dens(gain)/dens(unch))
+}
 }
 if (length(rows)) {
   A <- rbindlist(rows)
@@ -112,6 +114,8 @@ if (file.exists(DATCACHE)) {
   DAT <- readRDS(DATCACHE)
   cat("  reusing cached panel matrices (delete 47_panel_matrices.rds to recompute)\n")
 } else {
+  if (!nzchar(FRAG) || !dir.exists(FRAG))
+    stop("Cache data/47_panel_matrices.rds is missing; set CUTRUN_FRAG to recompute from fragment BEDs.")
   DAT <- list(H3K27Ac=gather("H3K27Ac"), H3K4me3=gather("H3K4me3"))
   saveRDS(DAT, DATCACHE)
 }

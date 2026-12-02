@@ -320,11 +320,10 @@ def main() -> None:
     afp_df = pd.read_csv(OUT_DIR / "afp_per_mouse.csv").query("expt == 'vv061'")
     tum_df = pd.read_csv(OUT_DIR / "weights_and_tumors.csv").query("expt == 'vv061'").copy()
 
-    # Audit-verified corrections (#4618 '28,3' -> 28.3 g; #4435 verified ~2 cm necrotic HCC)
+    # Mouse #4618 ('28,3' -> 28.3 g) is parsed cleanly in 03_panelC_weights_tumors.py;
+    # verify #4618 weight and apply histology-verified #4435 ~2 cm necrotic HCC call
     m4618 = tum_df["mouse"] == 4618
-    assert m4618.sum() == 1
-    tum_df.loc[m4618, "body_g"] = 28.3
-    tum_df.loc[m4618, "liver_pct"] = 100.0 * tum_df.loc[m4618, "liver_g"] / 28.3
+    assert m4618.sum() == 1 and np.isclose(tum_df.loc[m4618, "body_g"].iloc[0], 28.3)
     m4435 = tum_df["mouse"] == 4435
     assert m4435.sum() == 1
     tum_df.loc[m4435, "tumor"] = True

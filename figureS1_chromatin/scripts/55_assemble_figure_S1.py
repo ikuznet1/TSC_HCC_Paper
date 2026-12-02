@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Assemble the ten S1 panels into a single-page Figure S1.
+"""Assemble Figure S1 (9 panels, A-I; panel D combines H3K27ac and H3K4me3 heatmaps).
 
 TWO CONSTRAINTS DRIVE THE DESIGN, and together they rule out the obvious approach.
   1. Everything fits one page.
@@ -78,7 +78,15 @@ FILES = {
     "C": "S1C_profile_h3k4me3.pdf",          "D": "S1D_heatmap_h3k27ac.pdf",
     "E": "S1E_heatmap_h3k4me3.pdf",          "F": "S1F_regions_by_contrast.pdf",
     "G": "S1G_rna_concordance.pdf",          "H": "S1H_tracks_clear.pdf",
-    "I": "S1I_usf2_hdac_axis.pdf",       "J": "S1J_atac_identifiability.pdf",
+    "I": "S1I_usf2_hdac_axis.pdf",           "J": "S1J_atac_identifiability.pdf",
+}
+
+# Final manuscript 9-panel lettering (S1A-I): slots D and E are the stacked H3K27ac + H3K4me3
+# heatmaps sharing a single Panel D label, shifting downstream panel letters F-J -> E-I.
+DISPLAY_LETTER = {
+    "A": "A", "B": "B", "C": "C",
+    "D": "D", "E": None,
+    "F": "E", "G": "F", "H": "G", "I": "H", "J": "I",
 }
 
 def read_boxes():
@@ -138,10 +146,13 @@ def main():
         sys.exit(1)
 
     for k, (x, yt, w, h) in place.items():
+        lbl = DISPLAY_LETTER[k]
+        if not lbl:
+            continue
         lx = x + LETTER_DX
         for k2, (x2, yt2, w2, h2) in place.items():
             if k2 != k and x2 <= lx <= x2 + w2 and yt2 - 0.02 <= yt <= yt2 + h2:
-                print(f"  note: letter {k} sits over panel {k2}; widen its gutter in _theme_S1.R")
+                print(f"  note: letter {lbl} sits over panel {k2}; widen its gutter in _theme_S1.R")
 
     ground = os.path.join(FIG, ".s1_ground.pdf")
     c = canvas.Canvas(ground, pagesize=(PAGE_W * PT, page_h * PT))
@@ -152,7 +163,9 @@ def main():
     c = canvas.Canvas(lay, pagesize=(PAGE_W * PT, page_h * PT))
     c.setFillColor(black); c.setFont("Helvetica-Bold", LETTER_PT)
     for k, (x, yt, w, h) in place.items():
-        c.drawString((x + LETTER_DX) * PT, (page_h - yt) * PT - LETTER_PT, k)
+        lbl = DISPLAY_LETTER[k]
+        if lbl:
+            c.drawString((x + LETTER_DX) * PT, (page_h - yt) * PT - LETTER_PT, lbl)
     c.showPage(); c.save()
 
     body = PdfWriter()
@@ -188,7 +201,7 @@ def main():
         except OSError:  # ANALYSIS_OK[best-effort-fan-out]: scratch PDFs already merged into OUTPDF; a failed unlink leaves a stray temp file and changes no figure content, so it must not abort an assembly that already succeeded; correctness is enforced upstream by _check_fresh() and the box/artboard assertions
             pass
     print("wrote", OUTPDF)
-    print("panels:", " ".join(sorted(place)))
+    print("panels:", " ".join(lbl for lbl in (DISPLAY_LETTER[k] for k in sorted(place)) if lbl))
 
 if __name__ == "__main__":
     main()

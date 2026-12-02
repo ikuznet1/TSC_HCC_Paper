@@ -181,10 +181,10 @@ def draw_panel_B_sub(ax, df: pd.DataFrame, col: str, xlabel: str,
     p_tsc_dko = float(stats.mannwhitneyu(vals_list[1], vals_list[3], alternative="two-sided").pvalue)
     p_dko_wt = float(stats.mannwhitneyu(vals_list[3], vals_list[0], alternative="two-sided").pvalue)
 
-    gap_pt = 8.0
-    add_vbracket_pt(ax, xlim[1], 3.5, 0.0, 1.0, stars(p_tsc_wt), gap_pt=gap_pt)
-    add_vbracket_pt(ax, xlim[1], 3.5 + gap_pt, 1.0, 2.0, stars(p_tsc_tfe3), gap_pt=gap_pt)
-    add_vbracket_pt(ax, xlim[1], 3.5 + 2 * gap_pt, 1.0, 3.0, stars(p_tsc_dko), gap_pt=gap_pt)
+    gap_pt = 9.0
+    add_vbracket_pt(ax, xlim[1], 4.0, 0.0, 1.0, stars(p_tsc_wt), gap_pt=gap_pt)
+    add_vbracket_pt(ax, xlim[1], 4.0 + gap_pt, 1.0, 3.0, stars(p_tsc_dko), gap_pt=gap_pt)
+    add_vbracket_pt(ax, xlim[1], 4.0 + 2 * gap_pt, 0.0, 3.0, stars(p_dko_wt), gap_pt=gap_pt)
 
     return {
         "n_per_group": {g: int(len(v)) for g, v in zip(order, vals_list)},
@@ -296,24 +296,24 @@ def draw_panel_F_sub(ax, wb_df: pd.DataFrame, col: str, xlabel: str,
 def main() -> None:
     elisa, histo, wb_df = load_data()
 
-    fig = plt.figure(figsize=(2.45, 2.35), dpi=DPI, facecolor="white")
-    ax1 = fig.add_axes([0.23, 0.59, 0.63, 0.36])
+    fig = plt.figure(figsize=(2.65, 2.35), dpi=DPI, facecolor="white")
+    ax1 = fig.add_axes([0.21, 0.59, 0.57, 0.36])
     st_alt = draw_panel_B_sub(ax1, elisa, "alt_undil_ng_ml", "ALT (ng/mL)", (0, 2000), [0, 500, 1000, 1500, 2000])
-    ax2 = fig.add_axes([0.23, 0.12, 0.63, 0.36])
+    ax2 = fig.add_axes([0.21, 0.12, 0.57, 0.36])
     st_afp = draw_panel_B_sub(ax2, elisa, "afp_wayne_ng_ml", "AFP (ng/mL)", (0, 260), [0, 50, 100, 150, 200, 250])
     fig.savefig(PANEL_DIR / "Fig4B_ALT_AFP.pdf", dpi=DPI)
     plt.close(fig)
 
-    fig = plt.figure(figsize=(2.45, 1.35), dpi=DPI, facecolor="white")
-    ax = fig.add_axes([0.23, 0.24, 0.63, 0.68])
+    fig = plt.figure(figsize=(2.60, 1.35), dpi=DPI, facecolor="white")
+    ax = fig.add_axes([0.21, 0.24, 0.59, 0.68])
     st_c = draw_panel_C_bar(ax, histo)
     fig.savefig(PANEL_DIR / "Fig4C_hepatocellular_tumor.pdf", dpi=DPI)
     plt.close(fig)
 
-    fig = plt.figure(figsize=(4.65, 1.35), dpi=DPI, facecolor="white")
-    ax1 = fig.add_axes([0.10, 0.24, 0.30, 0.68])
+    fig = plt.figure(figsize=(5.00, 1.35), dpi=DPI, facecolor="white")
+    ax1 = fig.add_axes([0.095, 0.24, 0.28, 0.68])
     st_f1 = draw_panel_F_sub(ax1, wb_df, "pS6K", "pS6K (a.u.)", (0, 255), [0, 50, 100, 150, 200, 250])
-    ax2 = fig.add_axes([0.62, 0.24, 0.30, 0.68])
+    ax2 = fig.add_axes([0.585, 0.24, 0.28, 0.68])
     st_f2 = draw_panel_F_sub(ax2, wb_df, "ratio", "pS6K/S6K", (0, 2.08), [0.0, 0.5, 1.0, 1.5, 2.0])
     fig.savefig(PANEL_DIR / "Fig4F_pS6K_quant.pdf", dpi=DPI)
     plt.close(fig)

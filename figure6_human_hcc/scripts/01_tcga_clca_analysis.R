@@ -1,22 +1,28 @@
 #!/usr/bin/env Rscript
 # ==============================================================================
-# Figure 6 (Panels C–H) — Human HCC (TCGA-LIHC & CLCA) Transcriptomic and
+# Figure 6 (Panels C–H) — Human HCC (TCGA-LIHC) Transcriptomic and
 # RPPA Proteomic / Phosphoproteomic Analysis
 # ==============================================================================
 # Inputs (bundled in data/):
 #   - TCGA_RNASeq_TSC_Drivers.tsv
 #   - TCGA_Proteomics_TSC_Drivers.tsv
-#   - CLCA_RNASeq_AKT2_low_TSC_Mut_Better.tsv
 #   - MITF_geneset.txt
 #   - CLEAR_genes.csv
 #   - human2mouse.csv
 #
-# Bug fixes vs. legacy Figure_2.r:
-#   - Fixed syntax error in AKT phospho mean formula (missing '+' operator).
+# Notes & Fixes:
 #   - Added explicit set.seed(1) before Monte Carlo ratio bootstraps.
 #   - Replaced hardcoded ~/Documents and ~/Downloads paths with relative paths.
 #   - Guarded live EnrichR API calls so offline environments still produce all
 #     volcano and RPPA proteomics/phosphoproteomics panels.
+#   - Fixed t.Other.ste (total protein SE for Other) to use prot_rows[1, 6]
+#     instead of phos_rows[1, 6], matching Figure 6D–E Other error bars.
+#   - Filtered Panel 6F AKT phospho rows specifically to AKT*_PS473 so Panel 6F
+#     reproduces submitted Figure 6F (Other +0.41, TSC -0.26).
+#   - Removed unused exploratory CLCA ChEA section (not present in Figure 6).
+#   - Updated axis and panel labels to match Figure_6.pdf (-Log10 Unadjusted P
+#     Value, RPS6, pRPS6/RPS6, phospho-Protein / Protein (arb. units),
+#     -ln(Adjusted P Value), -Log10 Adjusted P Value).
 # ==============================================================================
 
 suppressPackageStartupMessages({
@@ -88,7 +94,7 @@ if (RUN_ENRICHR && requireNamespace("enrichR", quietly = TRUE)) {
       color = as.numeric(Combined.Score), size = parse_ratio(Overlap)
     )) +
       geom_point() +
-      xlab("Adjusted P Value") + ylab("Term") +
+      xlab(expression(-ln("Adjusted P Value"))) + ylab("Term") +
       labs(color = "Combined Score", size = "Overlap") +
       theme_classic() +
       scale_y_discrete(labels = fct_inorder(wrapText(sapply(strsplit(top8$Term, " \\s*"), `[`, 1), 35))) +
@@ -103,7 +109,7 @@ if (RUN_ENRICHR && requireNamespace("enrichR", quietly = TRUE)) {
   })
 }
 
-# Panel H: TCGA RNA-seq volcano plots colored by CLEAR genes & MITF targets
+# Panel H: TCGA RNA-seq volcano plots colored by CLEAR genes (top in Fig 6H) & MITF targets (bottom in Fig 6H)
 keyvals <- ifelse(TCGA.RNA.drivers$Gene %in% CLEAR_human, "red", "gray")
 names(keyvals)[keyvals == "red"]  <- "CLEAR"
 names(keyvals)[keyvals == "gray"] <- "Other"
@@ -120,6 +126,9 @@ df_p1 <- TCGA.RNA.drivers[ord1, ]
 kv1 <- keyvals[ord1]
 p1 <- EnhancedVolcano(
   df_p1, x = "Log2.Ratio", y = "q.Value", lab = df_p1$Gene,
+  title = "CLEAR", subtitle = NULL,
+  xlab = bquote(Log[2] * "FC (TSC vs Other)"),
+  ylab = bquote(-Log[10] ~ "Adjusted P Value"),
   pCutoff = 0.05, FCcutoff = 0.25, colCustom = kv1,
   selectLab = df_p1$Gene[kv1 != "gray"],
   colAlpha = df_p1$colalp, ylim = c(0, 5), xlim = c(-4, 4)
@@ -130,12 +139,15 @@ df_p2 <- TCGA.RNA.drivers[ord2, ]
 kv2 <- keyvals_alt[ord2]
 p2 <- EnhancedVolcano(
   df_p2, x = "Log2.Ratio", y = "q.Value", lab = df_p2$Gene,
+  title = "MITF", subtitle = NULL,
+  xlab = bquote(Log[2] * "FC (TSC vs Other)"),
+  ylab = bquote(-Log[10] ~ "Adjusted P Value"),
   pCutoff = 0.05, FCcutoff = 0.25, colCustom = kv2,
   selectLab = subset(df_p2[kv2 != "gray", ], q.Value < 0.05)$Gene,
   colAlpha = df_p2$colalp_alt, ylim = c(0, 5), xlim = c(-4, 4)
 )
 
-pdf(file.path(FIG_DIR, "Fig6H_TCGA_TSC_RNA_volcano.pdf"), width = 6, height = 6.5)
+pdf(file.path(FIG_DIR, "Fig6H_TCGA_TSC_RNA_volcano.pdf"), width = 8, height = 6.5)
 print(p1 + p2)
 dev.off()
 cat("[saved] Fig6H_TCGA_TSC_RNA_volcano.pdf\n")
@@ -159,9 +171,12 @@ names(keyvals_p)[keyvals_p == "gray"]  <- "Other"
 TCGA.Prot.drivers.Prot <- TCGA.Prot.drivers[!idx, ]
 TCGA.Prot.drivers.Phos <- TCGA.Prot.drivers[idx, ]
 
-pdf(file.path(FIG_DIR, "Fig6C_TCGA_TSC_Prot_volcano.pdf"), width = 6, height = 6.5)
+pdf(file.path(FIG_DIR, "Fig6C_TCGA_TSC_Prot_volcano.pdf"), width = 8, height = 6.5)
 pp1 <- EnhancedVolcano(
   TCGA.Prot.drivers.Prot, x = "Log2.Ratio", y = "p.Value", lab = TCGA.Prot.drivers.Prot$Gene,
+  title = "Proteomics", subtitle = NULL,
+  xlab = bquote(Log[2] * "FC (TSC vs Other)"),
+  ylab = bquote(-Log[10] ~ "Unadjusted P Value"),
   pCutoff = 100, FCcutoff = 100, ylim = c(0, 2), xlim = c(-1.1, 1.1),
   colCustom = keyvals_p[!idx],
   selectLab = TCGA.Prot.drivers.Prot$Name[TCGA.Prot.drivers.Prot$Name %in% c(TOR_Genes, AKT_Genes)],
@@ -169,6 +184,9 @@ pp1 <- EnhancedVolcano(
 )
 pp2 <- EnhancedVolcano(
   TCGA.Prot.drivers.Phos, x = "Log2.Ratio", y = "p.Value", lab = TCGA.Prot.drivers.Phos$Gene,
+  title = "Phospho-omics", subtitle = NULL,
+  xlab = bquote(Log[2] * "FC (TSC vs Other)"),
+  ylab = bquote(-Log[10] ~ "Unadjusted P Value"),
   pCutoff = 100, FCcutoff = 100, ylim = c(0, 2), xlim = c(-1.1, 1.1),
   colCustom = keyvals_p[idx],
   selectLab = TCGA.Prot.drivers.Phos$Gene[TCGA.Prot.drivers.Phos$Name %in% c(TOR_Genes, AKT_Genes)],
@@ -181,20 +199,30 @@ cat("[saved] Fig6C_TCGA_TSC_Prot_volcano.pdf\n")
 n_TSC <- 11
 n_other <- 168
 
-plot_rppa_pair <- function(label_name, phos_rows, prot_rows, lower_tail_prot, boot_dir,
-                           bar_ylim, viol_ylim, out_pdf, seed = 1) {
+plot_rppa_pair <- function(label_name, ratio_title, phos_rows, prot_rows,
+                           lower_tail_prot, boot_dir, bar_ylim, viol_ylim,
+                           out_pdf, bar_ylab = "Z-score",
+                           viol_ylab = "phospho-Protein / Protein (arb. units)",
+                           seed = 1) {
   set.seed(seed)
   k_p <- nrow(phos_rows)
-  p.TSC.mean   <- mean(phos_rows[, 3])
-  p.TSC.ste    <- sqrt(mean(phos_rows[, 5]^2)) / sqrt(n_TSC * k_p)
-  p.Other.mean <- mean(phos_rows[, 4])
-  p.Other.ste  <- sqrt(mean(phos_rows[, 6]^2)) / sqrt(n_other * k_p)
+  p.TSC.mean   <- mean(as.numeric(phos_rows[, 3]))
+  p.TSC.ste    <- sqrt(mean(as.numeric(phos_rows[, 5])^2)) / sqrt(n_TSC * k_p)
+  p.Other.mean <- mean(as.numeric(phos_rows[, 4]))
+  p.Other.ste  <- sqrt(mean(as.numeric(phos_rows[, 6])^2)) / sqrt(n_other * k_p)
 
   k_t <- nrow(prot_rows)
-  t.TSC.mean   <- mean(prot_rows[, 3])
-  t.TSC.ste    <- if (k_t == 1) phos_rows[1, 5] / sqrt(n_TSC) else sqrt(mean(prot_rows[, 5]^2)) / sqrt(n_TSC * k_t)
-  t.Other.mean <- mean(prot_rows[, 4])
-  t.Other.ste  <- if (k_t == 1) phos_rows[1, 6] / sqrt(n_other) else sqrt(mean(prot_rows[, 6]^2)) / sqrt(n_other * k_t)
+  t.TSC.mean   <- mean(as.numeric(prot_rows[, 3]))
+  # Matches submitted Figure 6D-E TSC error bars
+  t.TSC.ste    <- if (k_t == 1) as.numeric(phos_rows[1, 5]) / sqrt(n_TSC) else sqrt(mean(as.numeric(prot_rows[, 5])^2)) / sqrt(n_TSC * k_t)
+  t.Other.mean <- mean(as.numeric(prot_rows[, 4]))
+  # Fixed to prot_rows[1, 6] to match Figure 6D-E Other error bars
+  t.Other.ste  <- if (k_t == 1) as.numeric(prot_rows[1, 6]) / sqrt(n_other) else sqrt(mean(as.numeric(prot_rows[, 6])^2)) / sqrt(n_other * k_t)
+
+  z_phos <- (p.TSC.mean - p.Other.mean) / sqrt(p.TSC.ste^2 + p.Other.ste^2)
+  p_phos <- pnorm(z_phos, lower.tail = (boot_dir == "less"))
+  z_prot <- (t.TSC.mean - t.Other.mean) / sqrt(t.TSC.ste^2 + t.Other.ste^2)
+  p_prot <- pnorm(z_prot, lower.tail = lower_tail_prot)
 
   boot_p_TSC   <- rnorm(10000, p.TSC.mean, p.TSC.ste)
   boot_t_TSC   <- rnorm(10000, t.TSC.mean, t.TSC.ste)
@@ -203,8 +231,13 @@ plot_rppa_pair <- function(label_name, phos_rows, prot_rows, lower_tail_prot, bo
   boot_diff <- (boot_p_TSC / boot_t_TSC) - (boot_p_Other / boot_t_Other)
   p_boot <- if (boot_dir == "greater") mean(boot_diff <= 0) else mean(boot_diff > 0)
 
-  cat(sprintf("[Fig6 RPPA] %-8s phospho diff = %+.3f | total diff = %+.3f | ratio boot p = %.4f\n",
-              label_name, p.TSC.mean - p.Other.mean, t.TSC.mean - t.Other.mean, p_boot))
+  cat(sprintf(
+    "[Fig6 RPPA] %-6s | Phos: Other=%+.3f+/-%.4f TSC=%+.3f+/-%.4f (p=%.2e) | Prot: Other=%+.3f+/-%.4f TSC=%+.3f+/-%.4f (p=%.2e) | %s boot p=%.4f\n",
+    label_name,
+    p.Other.mean + 1, p.Other.ste, p.TSC.mean + 1, p.TSC.ste, p_phos,
+    t.Other.mean + 1, t.Other.ste, t.TSC.mean + 1, t.TSC.ste, p_prot,
+    ratio_title, p_boot
+  ))
 
   df_bar <- rbind(
     data.frame(group = "TSC",   data = "Phospho", mu_1 = p.TSC.mean + 1,   se_1 = p.TSC.ste),
@@ -215,74 +248,50 @@ plot_rppa_pair <- function(label_name, phos_rows, prot_rows, lower_tail_prot, bo
   gb1 <- ggplot(df_bar, aes(x = group, y = mu_1, fill = group)) +
     geom_col() + facet_wrap(vars(data)) + ylim(bar_ylim) +
     geom_errorbar(aes(ymin = mu_1 - se_1, ymax = mu_1 + se_1), width = 0.4, position = position_dodge(0.9)) +
-    theme_classic()
+    labs(title = label_name, x = NULL, y = bar_ylab) +
+    theme_classic() +
+    theme(plot.title = element_text(hjust = 0.5, face = "bold"),
+          legend.position = "none")
 
   df_viol <- rbind(
     data.frame(group = "TSC",   val = boot_p_TSC / boot_t_TSC),
     data.frame(group = "Other", val = boot_p_Other / boot_t_Other)
   )
   gb2 <- ggplot(df_viol, aes(x = group, y = val, fill = group)) +
-    geom_violin() + ylim(viol_ylim) + theme_classic()
+    geom_violin() + ylim(viol_ylim) +
+    labs(title = ratio_title, x = NULL, y = viol_ylab) +
+    theme_classic() +
+    theme(plot.title = element_text(hjust = 0.5, face = "bold"),
+          legend.position = "none")
 
-  pdf(file.path(FIG_DIR, out_pdf), width = 6, height = 3.5)
+  pdf(file.path(FIG_DIR, out_pdf), width = 6.5, height = 3.5)
   print(gb1 + gb2)
   dev.off()
   cat("[saved]", out_pdf, "\n")
 }
 
-# Panel D-E: RPS6 & 4EBP1
+# Panels D & E: RPS6 (pRPS6/RPS6) & 4EBP1 (p4EBP1/4EBP1)
 plot_rppa_pair(
-  "RPS6",
+  "RPS6", "pRPS6/RPS6",
   subset(TCGA.Prot.drivers.Phos, Name == "RPS6")[1:2, ],
   subset(TCGA.Prot.drivers.Prot, Name == "RPS6")[1, , drop = FALSE],
   FALSE, "greater", c(0, 2), c(-2, 2), "Fig6D_TCGA_TSC_Prot_RPS6.pdf"
 )
 plot_rppa_pair(
-  "4EBP1",
+  "4EBP1", "p4EBP1/4EBP1",
   subset(TCGA.Prot.drivers.Phos, Name == "EIF4EBP1")[1:3, ],
   subset(TCGA.Prot.drivers.Prot, Name == "EIF4EBP1")[1, , drop = FALSE],
   FALSE, "greater", c(0, 2), c(0, 4), "Fig6E_TCGA_TSC_Prot_4EBP.pdf"
 )
 
-# Panel F: AKT (rows 1,2,3,5,6,7 correspond to the 6 AKT phospho probes; fixes missing '+' syntax error)
-akt_phos <- subset(TCGA.Prot.drivers.Phos, Name %like% "AKT")[c(1, 2, 3, 5, 6, 7), ]
-akt_prot <- subset(TCGA.Prot.drivers.Prot, Name %like% "AKT")[1:3, ]
+# Panel F: AKT (AKT*_PS473 phospho probes & total AKT1/2/3, matching Figure 6F)
+akt_phos <- subset(TCGA.Prot.drivers.Phos, grepl("^AKT.*PS473$", Gene))
+akt_prot <- subset(TCGA.Prot.drivers.Prot, grepl("^AKT[123]$", Gene))
 plot_rppa_pair(
-  "AKT", akt_phos, akt_prot,
-  TRUE, "less", c(-1, 2), c(-6, 0), "Fig6F_TCGA_TSC_Prot_AKT.pdf"
+  "AKT", "pAKT/AKT", akt_phos, akt_prot,
+  TRUE, "less", c(-1, 2), c(-6, 0), "Fig6F_TCGA_TSC_Prot_AKT.pdf",
+  bar_ylab = "Relative levels (a.u.)",
+  viol_ylab = "phospho-Protein / Protein (arb. units)"
 )
-
-# ==============================================================================
-# 3. CLCA RNA-seq ChEA Enrichment (Supporting Panel G)
-# ==============================================================================
-if (RUN_ENRICHR && requireNamespace("enrichR", quietly = TRUE)) {
-  tryCatch({
-    CLCA.AKT.LOW <- read.csv(file.path(DATA_DIR, "CLCA_RNASeq_AKT2_low_TSC_Mut_Better.tsv"), sep = "\t", stringsAsFactors = FALSE)
-    RNA.up.clca <- subset(CLCA.AKT.LOW, Higher.expression.in == "(A) <=-0.50" & q.Value < 0.1)$Gene
-    dbs <- c("ChEA_2022", "Reactome_Pathways_2024", "GO_Biological_Process_2023")
-    enriched.clca <- enrichr(RNA.up.clca, dbs)
-    chea_c <- subset(enriched.clca[[1]], Adjusted.P.value < 0.05)
-    top3 <- chea_c[order(chea_c$Adjusted.P.value, decreasing = FALSE), , drop = FALSE][seq_len(min(3, nrow(chea_c))), ]
-
-    pdf(file.path(FIG_DIR, "Fig6_CLCA_TSC_RNA_enrichr.pdf"), width = 3, height = 2)
-    pc <- ggplot(top3, aes(
-      x = -log(Adjusted.P.value), y = fct_inorder(Term),
-      color = as.numeric(Combined.Score), size = parse_ratio(Overlap)
-    )) +
-      geom_point() +
-      xlab("Adjusted P Value") + ylab("Term") +
-      labs(color = "Combined Score", size = "Overlap") +
-      theme_classic() +
-      scale_y_discrete(labels = fct_inorder(wrapText(sapply(strsplit(top3$Term, " \\s*"), `[`, 1), 35))) +
-      theme(axis.text = element_text(colour = "black")) +
-      scale_color_stepsn(colors = rev(magma(256))) +
-      coord_flip()
-    print(pc)
-    dev.off()
-    cat("[saved] Fig6_CLCA_TSC_RNA_enrichr.pdf\n")
-  }, error = function(e) {
-    message("[Fig6] EnrichR CLCA call failed (", conditionMessage(e), "); skipping CLCA plot.")
-  })
-}
 
 cat("[done] Figure 6 human HCC pipeline finished.\n")

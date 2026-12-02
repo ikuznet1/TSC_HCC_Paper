@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Figure 5 (Panel C, step 1) — Parse vv061/vv062 AFP ELISA Workbook
-Reads data/vv061_vv062_ELISA_AFP.xlsx and writes outputs/afp_per_mouse.csv.
+Figure 5 (Panel C, step 1) — Parse vv061 AFP ELISA Workbook
+Reads data/vv061_ELISA_AFP_weights_tumors.xlsx and writes outputs/afp_per_mouse.csv.
 """
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ from pathlib import Path
 import pandas as pd
 
 FIG5_ROOT = Path(os.environ.get("FIG5_ROOT", Path(__file__).resolve().parent.parent))
-XLSX = FIG5_ROOT / "data" / "vv061_vv062_ELISA_AFP.xlsx"
+XLSX = FIG5_ROOT / "data" / "vv061_ELISA_AFP_weights_tumors.xlsx"
 OUT_DIR = FIG5_ROOT / "outputs"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -89,7 +89,7 @@ def parse_mice(df, expt):
 def main() -> None:
     xl = pd.ExcelFile(XLSX)
     afp, mice = [], []
-    for expt in ("vv061", "vv062"):
+    for expt in ("vv061",):
         s_afp = f"{expt} AFP"
         s_mice = f"{expt} Mice"
         if s_afp in xl.sheet_names:

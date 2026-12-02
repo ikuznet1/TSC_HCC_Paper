@@ -1,31 +1,13 @@
 #!/usr/bin/env Rscript
-# 50 — S1G (RNA concordance) and S1I (ATAC), the two panels not covered by 47 or 49.
+# 50 — Panel S1F (RNA concordance of genes near gained vs unchanged histone-mark regions).
 #
-# S1G IS A CORRECTED VERSION OF AN EARLIER PANEL. The previous concordance test compared genes near
-# regions GAINING the mark against genes near regions LOSING it. The spike-in analysis showed the
-# "lost" class is not a loss at all - those regions rise 1.17-fold (H3K27ac) against an external
-# reference, they just rise less than the genome-wide 1.92-fold, and TMM scaling then records them
-# as decreases. Contrasting gained against lost therefore measured a gradient within a single
-# upward shift while describing it as opposite regulation. The comparison here is gained versus
-# UNCHANGED (FDR > 0.5), which asks the question the text actually makes: do genes whose regulatory
-# regions gain the mark change transcription relative to genes whose regions do not.
-#
-# Observations are collapsed to one per 1-Mb locus. Regions are not independent - several fall near
-# one gene, and neighbouring genes share domains - so the region-level p-value (1.3e-135 for H3K27ac)
-# counts the same biological event repeatedly. Collapsing costs three orders of magnitude and is the
-# honest number.
-#
-# S1I EXISTS BECAUSE THE TEXT CITES AN ATAC RESULT WITH NO PANEL BEHIND IT. It shows why only one of
-# the four ATAC contrasts is testable. Separability is the fraction of genotype label assignments
-# that sequencing depth alone would recover: at 1.0 depth and genotype are the same variable and no
-# differential result can be attributed to biology. WT versus Tsc1-null sits at exactly 1.0 (every WT
-# library is deeper than every Tsc1-null library), which is why that comparison is not reported.
+# Comparison is gained (FDR < 0.1, logFC > 0) versus unchanged (FDR > 0.5), collapsed to one
+# observation per 1-Mb locus so linked regions near the same gene are not double-counted.
 suppressPackageStartupMessages({
   library(ggplot2); library(data.table); library(patchwork)
 })
 # --- portable paths -------------------------------------------------------------------------------
 
-VOL  <- Sys.getenv("TSC_VOLUME", head(c(Sys.glob("/Volumes/TSC_ATAC*"), "/Volumes/TSC_ATAC"), 1))
 # FIGS1_ROOT is set by run.sh. Every path below is relative to it so the package runs anywhere.
 ROOT <- Sys.getenv("FIGS1_ROOT")
 if (!nzchar(ROOT)) stop("FIGS1_ROOT is not set - run this through ./run.sh, not directly")
@@ -38,7 +20,7 @@ stars <- function(p) ifelse(p < 1e-4, "***", ifelse(p < 1e-3, "**", ifelse(p < .
 sv <- function(p,f,w,h){ ggsave(file.path(FIG,f),p,width=w,height=h,units="in",device=cairo_pdf)
                           cat("  wrote",f,"\n") }
 
-## ---------- S1G: RNA response of genes near gained vs unchanged regions --------------------------
+## ---------- S1F (slot G): RNA response of genes near gained vs unchanged regions -----------------
 suppressPackageStartupMessages({
   library(GenomicRanges); library(TxDb.Mmusculus.UCSC.mm10.knownGene); library(org.Mm.eg.db)
 })
@@ -50,15 +32,15 @@ if (file.exists(BOXCACHE)) {
 RES <- readRDS(file.path(OUT,"33_res.rds"))
 MOUSE <- c("1706","1749","1750","1747","1748","1755","1741","1746","1751","1708","1744","1754")
 GENO  <- rep(c("WT","TSC","TFE3","dKO"), each=3)
-t2g <- fread(Sys.getenv("TX2GENE", unset = stop(
-       "Panel G's cache (data/50_rna_boxdata.csv) is missing, so this script is trying to recompute ",
-       "from the raw RNA quantifications. Those are not distributed - they are ~12 GB of kallisto ",
-       "output. Restore the cache, or set TX2GENE and RNA_DIR to point at the originals.")),
-             header=FALSE, col.names=c("tx","symbol"))[symbol != ""]
+RNA_DIR <- Sys.getenv("RNA_DIR", "")
+TX2GENE <- Sys.getenv("TX2GENE", "")
+if (!nzchar(TX2GENE) || !file.exists(TX2GENE) || !nzchar(RNA_DIR) || !dir.exists(RNA_DIR)) {
+  stop("Panel S1F cache (data/50_rna_boxdata.csv) is missing; set TX2GENE and RNA_DIR to recompute from kallisto quantifications.")
+}
+t2g <- fread(TX2GENE, header=FALSE, col.names=c("tx","symbol"))[symbol != ""]
 mat <- NULL
 for (s in MOUSE){
-  a <- fread(sprintf(file.path(Sys.getenv("RNA_DIR", file.path(VOL, "TSC_RNASeq")),
-                             "%s_output", "abundance.tsv"), s))
+  a <- fread(file.path(RNA_DIR, sprintf("%s_output", s), "abundance.tsv"))
   a[, tx := sub("[.].*$","", target_id)]
   g <- merge(a, t2g, by="tx")[, .(n=sum(est_counts)), by=symbol]
   v <- setNames(g$n, g$symbol)
@@ -125,42 +107,4 @@ pG <- ggplot(BOX, aes(x=class, y=lfc, fill=class)) +
        title="Transcription follows the mark") +
   th + theme(strip.text=element_text(), axis.text.x=element_text())
 s1_save(pG, "S1G_rna_concordance.pdf", "G")
-
-## ---------- S1I: which ATAC contrasts are testable, and the one result ----------------------------
-ID <- fread(file.path(OUT,"02_atac_identifiability.csv"))
-ID[, pair := paste(a, "vs", b)]
-LBL <- c("WT vs TSC"="Tsc1-KO\nvs WT", "WT vs dKO"="DKO\nvs WT", "WT vs TFE3"="Tfe3-KO\nvs WT",
-         "TSC vs TFE3"="Tfe3-KO\nvs Tsc1-KO", "TSC vs dKO"="DKO\nvs Tsc1-KO",
-         "TFE3 vs dKO"="DKO vs\nTfe3-KO")
-ID <- ID[pair %in% names(LBL)]
-ID[, lab := LBL[pair]]
-ID <- ID[order(-separability)]
-ID[, lab := factor(lab, levels=lab)]
-pI1 <- ggplot(ID, aes(x=lab, y=separability, fill=identifiable)) +
-  geom_col(width=.65) +
-  geom_hline(yintercept=1, linetype=2, linewidth=.3, colour="#D7191C") +
-  annotate("text", x=1.0, y=1.045, label="depth alone recovers the genotype", size=S1_GEOM,
-           hjust=0, colour="#D7191C") +
-  scale_fill_manual(values=c(`TRUE`="#2C7BB6", `FALSE`="#BDBDBD"),
-                    labels=c(`TRUE`="testable", `FALSE`="confounded"), name=NULL) +
-  scale_y_continuous(limits=c(0,1.12), breaks=c(0,.5,1), expand=c(0,0)) +
-  labs(x=NULL, y="depth separability",
-       title="Only the Tfe3-null background is testable in ATAC") +
-  th + theme(axis.text.x=element_text(), legend.position="bottom",
-             legend.key.size=unit(3,"mm"), legend.text=element_text())
-F <- fread(file.path(OUT,"21_fdr_ladder.csv"))
-Fl <- melt(F, id.vars="FDR", measure.vars=c("up","down"), variable.name="dir", value.name="n")
-Fl[, dir := factor(dir, levels=c("up","down"),
-                   labels=c("more accessible in dKO","less accessible in dKO"))]
-pI2 <- ggplot(Fl[FDR <= 0.2], aes(x=factor(FDR), y=n, fill=dir)) +
-  geom_col(position=position_dodge(width=.7), width=.6) +
-  geom_text(aes(label=n), position=position_dodge(width=.7), vjust=-.3, size=S1_GEOM) +
-  scale_fill_manual(values=c("#B07AA1","#4D4D4D"), name=NULL) +
-  scale_y_continuous(expand=expansion(mult=c(0,.28))) +
-  labs(x="FDR threshold", y="differentially accessible regions",
-       title="DKO vs Tfe3-KO, the one testable contrast") +
-  th + theme(legend.position="bottom", legend.key.size=unit(3,"mm"),
-             legend.text=element_text())
-# S1I (ATAC identifiability) retired: the panel is not used in the figure.
-# sv(pI1 | pI2, "S1I_atac_identifiability.pdf", 6.4, 2.7)
 cat("\nDONE 50.\n")

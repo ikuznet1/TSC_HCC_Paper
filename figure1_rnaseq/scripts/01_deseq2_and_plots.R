@@ -6,20 +6,26 @@
 #
 # Execution modes:
 #   1. Default (bundled intermediates): reads data/txi_kallisto.rds (gene-level
-#      tximport object) + data/metadata.csv + data/gene_annotation.tsv.gz to run
+#      tximport object built from raw double-precision Kallisto abundance.h5
+#      pseudo-aligned to mouse mm10/ENSMUST transcriptome, 126,126 transcripts,
+#      Kallisto v0.50.1) + data/metadata.csv + data/gene_annotation.tsv.gz to run
 #      the full DESeq2 (~Group + Batch, ashr LFC shrinkage), VST + limma batch-
 #      corrected PCA (Panel C), CLEAR-highlighted volcano plots (Panel E), and
 #      EnrichR ChEA / GO Biological Process dotplots (Panels D & F).
-#   2. Raw Kallisto mode: set KALLISTO_DIR=/path/to/kallisto_outputs (containing
-#      <sample>_output/abundance.h5 or abundance.tsv, plus t2g_clean.csv and
-#      t2g.txt) to re-run tximport from raw Kallisto quantifications.
+#   2. Raw Kallisto mode: set KALLISTO_DIR=/path/to/01_Figure1_bulk_RNAseq_kallisto_and_QC/kallisto_outputs
+#      to re-run tximport directly from raw Kallisto abundance.h5 (or abundance.tsv)
+#      files. Automatically resolves reference/t2g_clean.csv and metadata/metadata.csv
+#      from the parent Zenodo directory (or inside KALLISTO_DIR / data/) and maps
+#      gene symbols using data/gene_annotation.tsv.gz.
 #   3. Fallback CSV mode: if txi_kallisto.rds is absent, generates Panels D-F
 #      directly from the bundled DESeq2 result tables in data/*.csv.
 #
 # Bug fixes vs. legacy Figure_3.R:
-#   - Fixed dKO.vs.TSC NA filter (previously indexed by dKO.vs.WT$padj).
-#   - Fixed non-CLEAR legend label assignment (previously matched 'gray' while
-#     assigning 'blue').
+#   - Fixed dKO.vs.TSC NA filter (previously indexed by dKO.vs.WT$padj) so Hexa
+#     (padj = 1.91e-27) is properly capped at -Log10P = 20 and displayed.
+#   - Harmonized Panel 1E Log2FC limits to [-2, 2] and -Log10P limits to [0, 25]
+#     matching the published Figure 1E panels.
+#   - Fixed non-CLEAR legend label assignment and harmonized color to gray.
 #   - Replaced hardcoded local machine paths with script-relative paths.
 # ==============================================================================
 
@@ -58,27 +64,57 @@ txi_rds <- file.path(DATA_DIR, "txi_kallisto.rds")
 meta_csv <- file.path(DATA_DIR, "metadata.csv")
 gene_annot_gz <- file.path(DATA_DIR, "gene_annotation.tsv.gz")
 
+resolve_first_existing <- function(candidates, label) {
+  hit <- candidates[file.exists(candidates)]
+  if (length(hit) == 0) {
+    stop("Could not locate ", label, "; searched:\n  - ", paste(candidates, collapse = "\n  - "))
+  }
+  hit[1]
+}
+
 run_deseq2 <- FALSE
 if (nzchar(KALLISTO_DIR) && dir.exists(KALLISTO_DIR)) {
-  cat("[Fig1] Running tximport from KALLISTO_DIR:", KALLISTO_DIR, "\n")
+  kdir <- sub("/+$", "", normalizePath(KALLISTO_DIR, mustWork = TRUE))
+  kparent <- dirname(kdir)
+  cat("[Fig1] Running tximport from KALLISTO_DIR:", kdir, "\n")
   suppressPackageStartupMessages({
     library(tximport)
     library(DESeq2)
     library(limma)
   })
-  tx2gene <- read.table(file.path(KALLISTO_DIR, "t2g_clean.csv"), sep = ",")
-  meta <- read.csv(file.path(KALLISTO_DIR, "metadata.csv"), stringsAsFactors = FALSE)
+  t2g_clean_path <- resolve_first_existing(c(
+    file.path(kparent, "reference", "t2g_clean.csv"),
+    file.path(kdir, "t2g_clean.csv"),
+    file.path(DATA_DIR, "t2g_clean.csv")
+  ), "t2g_clean.csv")
+  meta_path <- resolve_first_existing(c(
+    file.path(kparent, "metadata", "metadata.csv"),
+    file.path(kdir, "metadata.csv"),
+    meta_csv
+  ), "metadata.csv")
+  tx2gene <- read.table(t2g_clean_path, sep = ",", stringsAsFactors = FALSE)
+  meta <- read.csv(meta_path, fileEncoding = "UTF-8-BOM", stringsAsFactors = FALSE)
   rownames(meta) <- meta$Number
   meta <- meta[order(meta$Number), ]
-  files <- file.path(KALLISTO_DIR, paste0(meta$Number, "_output"), "abundance.h5")
+  files <- file.path(kdir, paste0(meta$Number, "_output"), "abundance.h5")
   if (!all(file.exists(files))) {
-    files <- file.path(KALLISTO_DIR, paste0(meta$Number, "_output"), "abundance.tsv")
+    files <- file.path(kdir, paste0(meta$Number, "_output"), "abundance.tsv")
   }
   stopifnot(all(file.exists(files)))
-  txi.kallisto <- tximport(files, type = "kallisto", txOut = FALSE, tx2gene = tx2gene)
-  gene_an <- read.csv(file.path(KALLISTO_DIR, "t2g.txt"), sep = "\t", na.strings = "", header = FALSE)
-  gene_an <- gene_an[match(unique(gene_an$V2), gene_an$V2), ]
-  rownames(gene_an) <- gene_an$V2
+  txi.kallisto <- tximport(files, type = "kallisto", txOut = FALSE,
+                           tx2gene = tx2gene, dropInfReps = TRUE)
+  if (file.exists(gene_annot_gz)) {
+    gene_an <- read.delim(gzfile(gene_annot_gz), stringsAsFactors = FALSE)
+    rownames(gene_an) <- gene_an$ensembl_gene_id
+  } else {
+    t2g_txt_path <- resolve_first_existing(c(
+      file.path(kparent, "reference", "t2g.txt"),
+      file.path(kdir, "t2g.txt")
+    ), "gene_annotation.tsv.gz or t2g.txt")
+    gene_an <- read.csv(t2g_txt_path, sep = "\t", na.strings = "", header = FALSE)
+    gene_an <- gene_an[match(unique(gene_an$V2), gene_an$V2), ]
+    rownames(gene_an) <- gene_an$V2
+  }
   run_deseq2 <- TRUE
 } else if (file.exists(txi_rds) && file.exists(meta_csv) && file.exists(gene_annot_gz)) {
   cat("[Fig1] Loading bundled tximport object:", txi_rds, "\n")
@@ -87,7 +123,7 @@ if (nzchar(KALLISTO_DIR) && dir.exists(KALLISTO_DIR)) {
     library(limma)
   })
   txi.kallisto <- readRDS(txi_rds)
-  meta <- read.csv(meta_csv, stringsAsFactors = FALSE)
+  meta <- read.csv(meta_csv, fileEncoding = "UTF-8-BOM", stringsAsFactors = FALSE)
   rownames(meta) <- meta$Number
   meta <- meta[order(meta$Number), ]
   gene_an <- read.delim(gzfile(gene_annot_gz), stringsAsFactors = FALSE)
@@ -162,13 +198,13 @@ if (run_deseq2) {
 # ==============================================================================
 clear_genes <- read.csv(file.path(DATA_DIR, "CLEAR_genes.csv"), header = FALSE, stringsAsFactors = FALSE)$V1
 
-plot_clear_volcano <- function(df, out_name, xlim_vals, ylim_vals = NULL) {
+plot_clear_volcano <- function(df, out_name, xlim_vals = c(-2, 2), ylim_vals = c(0, 25)) {
   d <- df[!is.na(df$padj), , drop = FALSE]
   d$padj[d$padj < 1e-20] <- 1e-20
-  keyvals <- ifelse(d$gene %in% clear_genes, "red", "blue")
-  names(keyvals)[keyvals == "red"]  <- "CLEAR"
-  names(keyvals)[keyvals == "blue"] <- "Not CLEAR"
-  opacity <- ifelse(d$gene %in% clear_genes, 1, 0.1)
+  keyvals <- ifelse(d$gene %in% clear_genes, "red", "gray50")
+  names(keyvals)[keyvals == "red"]    <- "CLEAR"
+  names(keyvals)[keyvals == "gray50"] <- "Not CLEAR"
+  opacity <- ifelse(d$gene %in% clear_genes, 1, 0.15)
 
   out_pdf <- file.path(FIG_DIR, out_name)
   pdf(out_pdf, width = 6, height = 5)
@@ -192,10 +228,9 @@ plot_clear_volcano <- function(df, out_name, xlim_vals, ylim_vals = NULL) {
   cat("[saved]", out_pdf, "\n")
 }
 
-plot_clear_volcano(res_list$TSC.vs.WT,  "Fig1E_TSC.vs.WT_volcano.pdf",  c(-2, 2))
-plot_clear_volcano(res_list$dKO.vs.WT,  "Fig1E_dKO.vs.WT_volcano.pdf",  c(-4, 4))
-plot_clear_volcano(res_list$dKO.vs.TSC, "Fig1E_dKO.vs.TSC_volcano.pdf", c(-4, 4), ylim_vals = c(0, 25))
-plot_clear_volcano(res_list$TFE3.vs.WT, "Fig1E_TFE3.vs.WT_volcano.pdf", c(-4, 4))
+plot_clear_volcano(res_list$TSC.vs.WT,  "Fig1E_TSC.vs.WT_volcano.pdf",  c(-2, 2), ylim_vals = c(0, 25))
+plot_clear_volcano(res_list$dKO.vs.WT,  "Fig1E_dKO.vs.WT_volcano.pdf",  c(-2, 2), ylim_vals = c(0, 25))
+plot_clear_volcano(res_list$dKO.vs.TSC, "Fig1E_dKO.vs.TSC_volcano.pdf", c(-2, 2), ylim_vals = c(0, 25))
 
 # ==============================================================================
 # 3. Panels D & F — EnrichR GO Biological Process & ChEA Enrichment

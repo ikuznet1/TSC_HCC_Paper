@@ -30,14 +30,13 @@ suppressPackageStartupMessages({
 })
 # --- portable paths -------------------------------------------------------------------------------
 
-VOL  <- Sys.getenv("TSC_VOLUME", head(c(Sys.glob("/Volumes/TSC_ATAC*"), "/Volumes/TSC_ATAC"), 1))
 # FIGS1_ROOT is set by run.sh. Every path below is relative to it so the package runs anywhere.
 ROOT <- Sys.getenv("FIGS1_ROOT")
 if (!nzchar(ROOT)) stop("FIGS1_ROOT is not set - run this through ./run.sh, not directly")
 OUT  <- file.path(ROOT, "data")
 FIG  <- file.path(ROOT, "figures")
-BG   <- Sys.getenv("CUTRUN_BEDGRAPH", file.path(VOL, "CUTRUN_reanalysis", "bedgraph"))
-ATAC <- Sys.getenv("ATAC_BAM_DIR", file.path(VOL, "TSC_ATAC", "Merged", "Trimmed"))
+BG   <- Sys.getenv("CUTRUN_BEDGRAPH", "")
+ATAC <- Sys.getenv("ATAC_BAM_DIR", "")
 source(file.path(ROOT, "scripts", "_theme_S1.R"))
 MOUSE <- c("1706","1749","1750","1747","1748","1755","1741","1746","1751","1708","1744","1754")
 GENO  <- rep(c("WT","TSC","TFE3","dKO"), each=3)
@@ -49,7 +48,7 @@ ASSAYS <- c("ATAC","H3K27ac","H3K4me3")
 NBIN <- 400L; PAD <- 0.25
 
 # yeast spike depth, one .seqDepth file per library (same source the differential analysis used)
-YST <- Sys.getenv("SPIKEIN_DIR", "/Volumes/PerturbSeq/CUTRUN/Trimmed/Yeast")
+YST <- Sys.getenv("SPIKEIN_DIR", "")
 .sp <- new.env(parent=emptyenv())
 spike_of <- function(sample){
   if (!is.null(.sp[[sample]])) return(.sp[[sample]])
@@ -113,7 +112,9 @@ if (file.exists(CACHE)) {
     cat("  cached genotype labels translated to the current naming\n")
   }
 } else {
-rows <- list()
+  if (!nzchar(BG) || !dir.exists(BG) || !nzchar(ATAC) || !dir.exists(ATAC) || !nzchar(YST) || !dir.exists(YST))
+    stop("Cache data/49_track_data.rds is missing; set CUTRUN_BEDGRAPH, ATAC_BAM_DIR, and SPIKEIN_DIR to recompute.")
+  rows <- list()
   for (i in seq_len(nrow(win))){
     w <- win[i]
     for (j in seq_along(MOUSE)){

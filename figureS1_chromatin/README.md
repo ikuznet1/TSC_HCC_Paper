@@ -1,166 +1,96 @@
-# Figure S1 — replication package
+# Figure S1 — Chromatin Redistribution, USF2/HDAC1 Occupancy, and ATAC/RNA Integration
 
-Regenerates Figure S1 of *"TFE3 released from inhibition by AKT/FLCN, rather than canonical mTORC1 activity, drives TSC-deficient HCC and exposes a target for CAR-T cells"* from bundled intermediates.
+Replication package for **Supplementary Figure 1 (Panels S1A–I)** of *"TFE3 released from inhibition by AKT/FLCN, rather than canonical mTORC1 activity, drives TSC-deficient HCC and exposes a target for CAR-T cells"*.
 
 ```bash
-./run.sh            # regenerate all ten panels and assemble
+./run.sh            # regenerate all panels (S1A-I) and assemble figures/Figure_S1_assembled.pdf
 ./run.sh assemble   # re-assemble from existing panel PDFs only
 ```
 
-Output: `figures/Figure_S1_assembled.pdf` — 170 × 250 mm, panels A–J, vector throughout.
+Output: `figures/Figure_S1_assembled.pdf` — 170 × 250 mm vector PDF, **9 panels (A–I)**.
 
 ---
 
-## What is and is not in this package
+## Panel-to-Script Map
 
-The raw sequencing data are **not** included. The CUT&RUN fragment BEDs (97 libraries), ATAC BAMs and
-RNA quantifications total several hundred gigabytes. Each panel script therefore reads a cached
-intermediate from `data/`. The code that computes those intermediates from raw data is still present
-in each script and runs automatically if you delete the cache — but it needs the original volumes
-mounted, and the scripts will say so rather than failing obscurely.
+Raw sequencing data (CUT&RUN fragment BEDs, bedGraphs, Tn5-shifted ATAC-seq BAMs, yeast spike-in depth tables, and kallisto RNA-seq quantifications; deposited in NCBI GEO) are not bundled here. Each panel script runs fully offline from the compact cached intermediates in `data/`, while the upstream provenance scripts that generated those caches from raw alignments are also included in `scripts/`.
 
-| panel | script | reads | recompute needs |
-|---|---|---|---|
-| A | `52_coherence_panel.R` | `47_gained_unchanged_ratio.csv` | CUT&RUN fragment BEDs |
-| B, C, D, E, F | `47_final_panels.R` | `47_panel_matrices.rds`, `33_res.rds` | CUT&RUN fragment BEDs |
-| G | `50_rna_and_atac_panels.R` | `50_rna_boxdata.csv` | RNA quantifications (~12 GB) |
-| H | `49_tracks_grid.R` | `49_track_data.rds` | bedGraphs, ATAC BAMs, spike counts |
-| I | `76_panel_I.R` | `75_core_densities.csv`, `80_ebox_profile_corrected.csv`, `81_i2_bars.csv`, `data/tf_peaks/` | fragment BEDs |
-| J | `72_panel_atac_v2.R` | `21_top_regions.csv`, `70_atac_rna_agreement.csv` | ATAC csaw objects, RNA |
+| Panel | Description | Plotting Script | Cached Input (`data/`) | Upstream Provenance Script(s) |
+|---|---|---|---|---|
+| **S1A** | Within-sample gained:unchanged signal ratio (H3K27ac `n = 3`/group; H3K4me3 `n = 3` except WT `n = 2`, 11 libraries total) | `52_coherence_panel.R` | `47_gained_unchanged_ratio.csv` | `33_integrated_conclusions.R` → `47_final_panels.R` |
+| **S1B** | H3K27ac summit-anchored average profile (±2 kb, 500 thinned TSC-gained regions) | `47_final_panels.R` | `47_panel_matrices.rds` | `33_integrated_conclusions.R` → `47_final_panels.R` |
+| **S1C** | H3K4me3 summit-anchored average profile (±2 kb, 212 TSC-gained regions; 11 libraries) | `47_final_panels.R` | `47_panel_matrices.rds` | `33_integrated_conclusions.R` → `47_final_panels.R` |
+| **S1D** | Stacked H3K27ac (top, 500 regions) and H3K4me3 (bottom, 212 regions) heatmaps on shared `log1p(FPM)` scale | `47_final_panels.R` | `47_panel_matrices.rds` | `33_integrated_conclusions.R` → `47_final_panels.R` |
+| **S1E** | Differential CUT&RUN region counts by contrast (equal-depth subsampled, `FDR < 0.1`, `logFC > 0`) | `47_final_panels.R` | `33_differential_summary.csv` | `33_integrated_conclusions.R` |
+| **S1F** | 1-Mb-locus-collapsed RNA `log2FC (TSC LKO vs WT)` near gained vs. unchanged H3K27ac/H3K4me3 regions | `50_rna_and_atac_panels.R` | `50_rna_boxdata.csv`, `50_rna_concordance_locus.csv` | `33_integrated_conclusions.R` → `50_rna_and_atac_panels.R` |
+| **S1G** | ATAC-seq (RPM) and yeast spike-in-scaled H3K27ac / H3K4me3 browser tracks at *Ctsb*, *Galc*, *Neu1*, *Uap1l1* | `49_tracks_grid.R` | `49_track_data.rds` | `49_tracks_grid.R` |
+| **S1H** | HDAC1 and USF2 occupancy (% of own binding-site level) at own binding sites vs. H3K27ac-responsive regions | `76_panel_I.R` | `104_panelI_grouped.csv` | `89_panelI_size_selected.R` → `101_hdac1_vs_igg.R` & `98_panelI_final.R` → `104_correct_genotype_grouping.R` (`103_panelI_stats.R`, `105_propagate_ratio_ci.R`) |
+| **S1I** | Out-of-sample RNA vs. ATAC `log2FC` concordance (`dKO vs TFE3 KO`, 42 genes within 25 kb of `FDR < 0.1` ATAC loci) | `72_panel_atac_v2.R` | `21_top_regions.csv`, `70_atac_rna_agreement.csv` | `19_atac_csaw_proper.R` → `21_tfe3ko_vs_dko_full.R` → `70_atac_rna_agreement.R` |
 
-`47_final_panels.R` must run before `52_coherence_panel.R`: the first writes the gained:unchanged
-ratio table that the second draws panel A from. `run.sh` enforces the order.
+`47_final_panels.R` runs before `52_coherence_panel.R` (`run.sh` enforces this order). In `55_assemble_figure_S1.py`, the two stacked heatmap slots (`S1D_heatmap_h3k27ac.pdf` and `S1E_heatmap_h3k4me3.pdf`) share Panel **D**, matching the 9-panel **A–I** layout in the published figure.
 
 ---
 
-## Layout and typography are enforced, not eyeballed
+## Experimental & Statistical Notes
 
-Two constraints govern the figure: it fits one 170 × 250 mm artboard, and every panel carries the
-same type size. Together these forbid the usual approach of drawing panels at convenient sizes and
-scaling them to fit — a panel placed at 0.7× has 70% the type size of its neighbour.
-
-So **nothing is scaled at assembly**. `scripts/_theme_S1.R` holds one theme (8.4 pt base, 7 pt
-labels, 6 pt bold titles) *and* the table of panel boxes. Each R script renders its panel at exactly
-the box it will occupy; the Python assembler only translates panels into position. Both sides read
-the same `S1_BOX` table, and the assembler **hard-fails** if a panel's PDF does not match its
-declared box, rather than silently rescaling it. If a panel does not fit, change the box in
-`_theme_S1.R` and re-run that panel — do not scale it at assembly.
-
-The assembler also checks that the content fits the artboard in both dimensions, and warns when a
-panel letter would land inside a neighbouring panel.
+- **Library counts (`n = 3` per genotype except WT H3K4me3 `n = 2`):** Cohorts comprise 12 mice (`WT`: 1706, 1749, 1750; `TSC LKO`: 1747, 1748, 1755; `TFE3 KO`: 1741, 1746, 1751; `dKO`: 1708, 1744, 1754). Mouse `1749_WT` lacks an H3K4me3 CUT&RUN library, so H3K4me3 analyses include **11 libraries** (WT `n = 2`, all other genotypes `n = 3`), whereas H3K27ac, USF2, HDAC1, IgG, ATAC-seq, and bulk RNA-seq each include all **12 libraries** (`n = 3`/genotype).
+- **Equal-depth histone CUT&RUN differential analysis (`33_integrated_conclusions.R`):** H3K27ac and H3K4me3 are tested over external ENCODE mouse liver domains (`H3K27Ac_ENCFF279KZY.bed`, `H3K4me3_ENCFF692VTG.bed`) using equal-depth fragment subsampling per pairwise contrast followed by `edgeR` quasi-likelihood testing (`FDR < 0.1`), eliminating peak-calling circularity and sequencing-depth confounding.
+- **Within-sample redistribution metric (Panel S1A):** The ratio of fragment density at TSC-gained regions (`FDR < 0.1`, `logFC > 0`) to unchanged regions (`FDR > 0.5`) cancels per-sample global scaling (depth, ploidy, spike-in efficiency). WT and TSC LKO (shaded) defined the gained set; TFE3 KO and dKO are out-of-sample tests showing 74% (H3K27ac) and 68% (H3K4me3) reversion in dKO.
+- **Locus-collapsed RNA concordance (Panel S1F):** Genes within 25 kb of gained (`FDR < 0.1`, `logFC > 0`) vs. unchanged (`FDR > 0.5`) regions are collapsed to one median RNA `log2FC` per 1-Mb genomic locus before Wilcoxon rank-sum testing (`H3K27ac`: `p = 8.47e-26`; `H3K4me3`: `p = 1.75e-05`).
+- **USF2 & HDAC1 co-repressor test (Panel S1H):** Uses sub-nucleosomal fragments (`<= 120 bp`) to evaluate whether a USF2–HDAC1 co-repressor occupies H3K27ac-responsive regions.
+  - *HDAC1* (`89_panelI_size_selected.R` → `101_hdac1_vs_igg.R`): within-animal ratio of HDAC1 to IgG relative to promoter- and abundance-matched unchanged regions (null = `1.0`).
+  - *USF2* (`98_panelI_final.R`): within-animal paired E-box (`CACGTG`) excess over CpG- and GC-matched palindromic control hexamers (`GACGTC`, `TCCGGA`; null = `0.0`), removing CpG-island composition confounding.
+  - Both factors are rescaled to `% of own binding-site occupancy` (`104_correct_genotype_grouping.R`, `76_panel_I.R`). Per-genotype two-sided one-sample *t*-tests vs. `0` (`n = 3` mice/genotype; `* p < 0.05`, `** p < 0.01`, `n.s.` otherwise) confirm positive-control detection at own binding sites (including `TSC LKO USF2`, `p = 0.00768`, `**`; `dKO HDAC1`, `p = 0.00637`, `**`) and no significant occupancy at H3K27ac-responsive regions in any genotype (`p = 0.11–0.84`, all `n.s.`). Paired animal bootstrap (`105_propagate_ratio_ci.R`, `n = 9` no-TFE3-action animals: WT, TFE3 KO, dKO; 20,000 replicates) yields upper 95% occupancy bounds of **4%** (HDAC1) and **13%** (USF2) of own-site level.
+- **ATAC-seq differential accessibility (Panel S1I):** `19_atac_csaw_proper.R` counts Tn5-shifted reads across genome-wide 150 bp sliding windows (50 bp spacing, mm10 blacklist excluded), applies `csaw::filterWindowsGlobal` (`>= 3x` over 10 kb background bins), and tests `dKO vs TFE3 KO` via `edgeR` quasi-likelihood + `csaw::combineTests`. `21_tfe3ko_vs_dko_full.R` outputs the 134 `FDR < 0.1` regions in `data/21_top_regions.csv`, and `70_atac_rna_agreement.R` matches the 42 expressed genes within 25 kb to bulk RNA-seq `log2FC (dKO vs TFE3 KO)` (`32/42 = 76.2%` sign concordance).
 
 ---
 
-## Statistical choices worth knowing before reading the figure
+## Re-running Panel H Provenance Scripts Offline
 
-These are the decisions that most affect how the panels should be interpreted. Each was arrived at
-by testing an alternative that failed.
+Because `data/89_core_densities_sizesel.csv` and `data/98_densities.csv` are bundled, the entire Panel S1H statistical chain can be re-executed offline:
 
-**Backgrounds are matched, not genomic.** Regions that gain H3K27ac are promoter-shifted (54% vs
-23%) and higher-abundance (median logCPM 5.09 vs 2.94) than unchanged regions. Any comparison
-against a genomic or unmatched background recovers those two facts instead of the biology. Several
-claims did not survive matching on promoter status and abundance and were removed from the figure:
-a CLEAR-box motif enrichment (the box occurs at 14 of 5,062 gained regions, and an unbiased 8-mer
-scan ranks the best E-box word 186th of 32,681), a gene-ontology signature (which matched
-CpG-island promoter content rather than a lysosomal programme), and published liver TFE3 occupancy
-(OR 1.15, p = 0.17 once matched).
-
-**Peak overlap is not used as a quantitative measure.** Peak calling is depth-thresholded, so region
-sets that differ in read depth differ in peak detection at equal true occupancy. Signal measured at
-sequence anchors is used instead. The same quantity read three ways illustrates why: USF2 at gained
-regions is OR 11.4 by unmatched peak overlap, 3.57 matched, and 1.09 by focal signal.
-
-**The USF2 and HDAC1 peak sets are validated outside themselves.** A factor's enrichment at its own
-peaks restates the criterion by which those peaks were called, so it is used in panel I only as the
-assay's detection scale, never as a control. USF2 is supported by a composition-corrected E-box at
-its summits (`80_ebox_profile_corrected.R` — raw motif density is confounded by the GC content of
-peaks and made motif-less HDAC1 peaks look E-box-centred) and by 47.9% of its top-quintile peaks
-recurring in ENCODE mouse USF2 ChIP-seq against 2.1% of accessible liver chromatin
-(`79_species_matched_validation.R`). Those ENCODE peaks are mm10, the same build as the CUT&RUN, so
-no liftOver or ortholog mapping is involved — an earlier whole-genome ortholog design could not tell
-the two mouse peak sets apart (OR 3.45 vs 3.59) and was replaced. HDAC1 has no motif and no mouse
-ENCODE dataset; it is supported instead by a size-matched discriminative test against human HepG2,
-where our HDAC1 peaks fall toward HDAC1/SIN3A-only sites and our USF2 peaks the opposite way.
-
-**Panel I's enrichment values are small because the metric is conservative.** Fragment density is
-averaged over 300 bp rather than taken as summit pileup, the denominator is promoter- and
-abundance-matched *open* chromatin rather than genomic background, and the whole ratio is divided by
-IgG in the same animal. A bound site therefore returns 1.53 (USF2) and 1.19 (HDAC1). Those own-site
-values are **not** the yardstick for the gained bars, because they assume 100% occupancy at full
-strength and are measured over 300 bp where the gained regions average 837 bp. The yardstick is what
-full occupancy would return — one own-strength site per gaining region, averaged over its width —
-which is 1.19 for USF2 and 1.07 for HDAC1 (`83_i2_occupancy_bound.R`). Against that, HDAC1 reaches
--51% (95% CI -92% to -10%) and USF2 reaches 46% (95% CI -2% to 95%). **Only HDAC1 is a negative.**
-USF2 excludes full occupancy marginally and excludes nothing below it, so it is reported as
-unresolved, not as absence. Window width is not the cause — measured in 300 bp windows USF2 moves
-only from 1.088 to 1.105 (`82_window_width_calibration.R`). The bar values
-are computed by `81_i2_bars.R` and read from `81_i2_bars.csv`; they are not written into the figure
-script, because a hardcoded number survives every re-run that should have changed it. That script
-also confirms the control regions carry HDAC1 peaks at only 0.28%, so HDAC1's narrow range is its
-channel rather than a spoiled denominator.
-
-**Peak sets are treated as mixtures.** USF2's strongest quintile carries E-boxes at 2.84× and its
-weakest at 1.54×, so whole-set statistics are diluted toward 1. Panel I's analyses use the top
-quintile of each factor. HDAC2 is excluded entirely: 115 peaks against a 155-peak false-positive
-floor obtained by calling IgG against IgG under identical settings.
-
-**With n = 3 the exact permutation is the test.** All ten distinct 3v3 labellings are enumerated and
-the true one ranked. Its floor is p = 0.100, so no comparison at this n can be significant at 0.05
-however large the effect. Leave-one-out is *not* used: removing one of three animals destabilises
-the estimate whether or not an effect is real, so its instability carries no information.
-
-**Negatives are bounded by power.** Panel I reports no genotype-dependent change in USF2 or HDAC1
-occupancy (exact p = 0.30 and 0.20) with ~45% within-group coefficient of variation. That design
-could only have detected near-complete displacement, which is what the legend says — absence of
-evidence bounded by power, not evidence of absence.
-
-**Panel I tests a specific published model.** USF2 with HDAC1 has been reported to occupy CLEAR
-motifs and repress lysosomal genes in competition with TFEB (Kim et al., *Nat Commun* 2024;15:8334),
-which predicts USF2/HDAC1 occupancy at the H3K27ac-gaining regions and its loss when Tsc1 is
-deleted. Neither is observed. The panel is that test, not an open-ended negative.
-
-**Panel A's shaded contrast is circular by construction.** The gained regions were defined by the
-TSC LKO versus wild-type comparison, so TSC LKO exceeding wild type there is guaranteed by
-selection. The evidence in that panel is the dKO reversion and the held-out replication: defining
-regions in two animals per genotype and measuring them in the held-out animals returns 68% of the
-in-sample effect across all three splits.
+```bash
+export FIGS1_ROOT="$(pwd)"
+Rscript scripts/89_panelI_size_selected.R
+Rscript scripts/101_hdac1_vs_igg.R
+Rscript scripts/98_panelI_final.R
+Rscript scripts/104_correct_genotype_grouping.R
+Rscript scripts/103_panelI_stats.R
+Rscript scripts/105_propagate_ratio_ci.R
+```
 
 ---
 
-## Requirements
+## Layout & Typography
 
-R with `ggplot2`, `data.table`, `patchwork`, `ggrepel`, `GenomicRanges`, `Biostrings`, `edgeR`,
-`Rsamtools`, `TxDb.Mmusculus.UCSC.mm10.knownGene`, `org.Mm.eg.db`, `BSgenome.Mmusculus.UCSC.mm10`.
-Python 3 with `pypdf` and `reportlab`. `run.sh` checks for all of these and names anything missing.
+`scripts/_theme_S1.R` defines a single shared theme (`8.4 pt` base, `7 pt` labels, `6 pt` bold titles) and the `S1_BOX` panel geometry table read by both R plotting scripts and `scripts/55_assemble_figure_S1.py`. Panels are rendered at their exact physical dimensions and placed at scale `1.0` on a 170 × 250 mm page; the assembler fails immediately if any panel PDF disagrees with `S1_BOX`.
 
-Genome build is mm10 throughout. Chromosome names are stored without the `chr` prefix in the
-analysis objects and added back when querying BSgenome — a mismatch here silently returns zero
-overlaps rather than erroring, so it is worth preserving if the scripts are modified.
+---
 
-## Provenance
+## Software Requirements
 
-Peak calls in `data/tf_peaks/` were generated with MACS2 (`--nomodel -q 0.01 --keep-dup all`,
-BEDPE) from all twelve mice pooled per target and evenly strided to a common depth, against pooled
-IgG. Striding rather than taking the first *n* fragments matters: the pooled files are concatenated
-mouse-by-mouse, so `head` returns a genotype-biased subsample and would make peak positions
-correlate with genotype. `TFE3m18_peaks.narrowPeak` was called at 18M vs 18M against the TFE3
-channel in Tfe3-null animals; it is retained for reference but **is not used in the figure**, because
-IgG separates those genotypes as well as TFE3 does (ratio 0.92), showing the peaks reflect the
-chromatin difference rather than TFE3 occupancy.
+- **R** (`>= 4.3`) with `ggplot2`, `data.table`, `patchwork`, `ggrepel`, `GenomicRanges`, `Biostrings`, `edgeR`, `Rsamtools`, `TxDb.Mmusculus.UCSC.mm10.knownGene`, `org.Mm.eg.db`, `BSgenome.Mmusculus.UCSC.mm10` (plus `csaw`, `rtracklayer`, `SummarizedExperiment`, `dplyr` if re-running upstream raw-read scripts `19`, `21`, `33`).
+- **Python 3** with `pypdf` and `reportlab`.
 
-## Pointing at raw data
+Genome build is **mm10 (GRCm38)** throughout (chromosomes stored in NCBI style `1..19` internally and prefixed with `chr` when querying `BSgenome`).
 
-If you delete a cache and want the script to recompute, set the relevant variable to your copy of
-the raw data. Defaults are the paths used during the original analysis.
+---
 
-| variable | contents |
+## Recomputing Intermediates from Raw Sequencing Data
+
+To rebuild cached intermediates from GEO raw files instead of reusing `data/`, delete the target cache file and export the corresponding environment variables:
+
+| Environment variable | Contents |
 |---|---|
-| `CUTRUN_FRAG` | CUT&RUN fragment BEDs, one gzipped file per library |
-| `CUTRUN_BEDGRAPH` | per-library bedGraph coverage, for the track panel |
-| `ATAC_BAM_DIR` | Tn5-shifted ATAC BAMs |
-| `SPIKEIN_DIR` | yeast spike-in `.seqDepth` files |
-| `RNA_DIR` | kallisto output, one `<mouse>_output/abundance.tsv` per animal |
-| `TX2GENE` | transcript-to-gene mapping used for the RNA panel |
+| `CUTRUN_FRAG` | Directory of per-library CUT&RUN fragment BEDs (`*.frag.bed.gz`) |
+| `CUTRUN_BEDGRAPH` | Directory of per-library CUT&RUN bedGraphs (`*.bedgraph.gz`) for Panel S1G |
+| `CUTRUN_PEAKS_DIR` | Directory of per-library blacklist-filtered MACS2 `*_peaks.narrowPeak` files (for `33_integrated_conclusions.R`) |
+| `SPIKEIN_DIR` | Directory of yeast spike-in `*.seqDepth` files |
+| `ATAC_BAM_DIR` | Directory of Tn5-shifted ATAC-seq BAMs (`1.shifted.bam`..`12.shifted.bam`) |
+| `MM10_BLACKLIST` | Path to GRCm38/mm10 blacklist BED file |
+| `ENCODE_LIVER_DIR` | Directory containing ENCODE mouse liver BEDs (`H3K27Ac_ENCFF279KZY.bed`, `H3K4me1_ENCFF470XUZ.bed`, `H3K4me3_ENCFF692VTG.bed`) |
+| `RNA_DIR` | Directory containing per-mouse kallisto outputs (`<mouse>_output/abundance.tsv`) |
+| `TX2GENE` | Transcript-to-gene symbol TSV mapping file |
 
 ```bash
 CUTRUN_FRAG=/path/to/frag ./run.sh

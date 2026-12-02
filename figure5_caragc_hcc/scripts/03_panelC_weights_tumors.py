@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Figure 5 (Panel C, step 2) — Parse vv061/vv062 Liver Weight, Body Weight & Tumor Incidence
-Reads data/vv061_vv062_ELISA_AFP_ALL.xlsx and writes outputs/weights_and_tumors.csv.
+Figure 5 (Panel C, step 2) — Parse vv061 Liver Weight, Body Weight & Tumor Incidence
+Reads data/vv061_ELISA_AFP_weights_tumors.xlsx and writes outputs/weights_and_tumors.csv.
 """
 from __future__ import annotations
 
@@ -12,11 +12,25 @@ from pathlib import Path
 import pandas as pd
 
 FIG5_ROOT = Path(os.environ.get("FIG5_ROOT", Path(__file__).resolve().parent.parent))
-XLSX = FIG5_ROOT / "data" / "vv061_vv062_ELISA_AFP_ALL.xlsx"
+XLSX = FIG5_ROOT / "data" / "vv061_ELISA_AFP_weights_tumors.xlsx"
 OUT_DIR = FIG5_ROOT / "outputs"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 
-ARMS = {"vv061": ["cre", "cre+caRagC"], "vv062": ["WT", "AAA", "Cre"]}
+ARMS = {"vv061": ["cre", "cre+caRagC"]}
+
+
+def _to_numeric_clean(series: pd.Series) -> pd.Series:
+    """Parse numeric weights while handling comma decimal typos (e.g. mouse #4618 '28,3' -> 28.3)."""
+    def _clean(val):
+        if pd.isna(val):
+            return val
+        if isinstance(val, str):
+            s = val.strip()
+            if re.fullmatch(r"\d+,\d+", s):
+                return s.replace(",", ".")
+            return s
+        return val
+    return pd.to_numeric(series.map(_clean), errors="coerce")
 
 
 def find_col(hdr, body, pattern=None, values=None):
@@ -48,8 +62,8 @@ def parse(expt):
         "mouse": b.iloc[:, i_mouse],
         "treatment": b.iloc[:, i_grp].astype(str).str.strip(),
         "tumor_raw": b.iloc[:, i_tum],
-        "body_g": pd.to_numeric(b.iloc[:, i_bw], errors="coerce"),
-        "liver_g": pd.to_numeric(b.iloc[:, i_lw], errors="coerce"),
+        "body_g": _to_numeric_clean(b.iloc[:, i_bw]),
+        "liver_g": _to_numeric_clean(b.iloc[:, i_lw]),
     })
     t = t[t.mouse.notna() & t.treatment.isin(ARMS[expt])].copy()
     t["tumor"] = t.tumor_raw.astype(str).str.strip().str.upper().eq("YES")

@@ -66,21 +66,45 @@ FC <- c(HDAC1="#2C7BB6", USF2="#D7191C")
 P104[, set := factor(fifelse(set=="positive control", "at their own binding sites",
                              "at H3K27ac-responsive regions"),
                      levels=c("at their own binding sites","at H3K27ac-responsive regions"))]
+
+# Programmatic per-genotype two-sided one-sample t-tests vs. 0 (equivalent to v vs. null0; n = 3).
+# Thresholds match the manuscript legend: * p < 0.05, ** p < 0.01, n.s. otherwise.
+# Notably TSC LKO USF2 at own binding sites has p = 0.00768 -> "**" (same tier as dKO HDAC1 p = 0.00637).
+STATS <- P104[, {
+  tt <- t.test(pct, mu = 0)
+  p  <- tt$p.value
+  .(p = p,
+    lab = fifelse(p < 0.01, "**", fifelse(p < 0.05, "*", "n.s.")),
+    is_star = p < 0.05,
+    ymax = max(pct))
+}, by = .(set, geno, factor)]
+STATS[, y  := fifelse(set == "at their own binding sites", -32, pmax(ymax + 18, 22))]
+STATS[, hj := fifelse(set == "at their own binding sites", 0.5, 0.0)]
+STATS[, vj := fifelse(is_star, 0.72, 0.35)]
+STATS[, ff := fifelse(is_star, "bold", "plain")]
+STATS[, sz := fifelse(is_star, 9/.pt, S1_GEOM)]
+
 p1 <- ggplot(P104, aes(x=geno, y=pct, colour=factor)) +
   geom_hline(yintercept=0, linetype=2, linewidth=.28, colour="grey45") +
   stat_summary(aes(group=factor), fun=mean, geom="crossbar", width=.5, linewidth=.28,
                colour="grey40", position=position_dodge(width=.7)) +
   geom_point(position=position_dodge(width=.7), size=1.2) +
+  geom_text(data=STATS,
+            aes(x=geno, y=y, label=lab, group=factor, hjust=hj, vjust=vj, fontface=ff, size=sz),
+            position=position_dodge(width=.7), angle=90,
+            colour="black", inherit.aes=FALSE) +
+  scale_size_identity() +
   facet_wrap(~set) +
   scale_colour_manual(values=FC, name=NULL) +
   scale_y_continuous(breaks=c(0,100,200)) +
-  coord_cartesian(ylim=c(-55, 215)) +
+  coord_cartesian(ylim=c(-60, 215)) +
   labs(x=NULL, y="% of own binding-site occupancy",
-       title="Neither factor occupies the responsive regions",
+       title="Neither USF2 nor HDAC1 occupies responsive regions",
        subtitle="upper 95% bound there: 4% (HDAC1), 13% (USF2) of own-site level") +
   th + theme(legend.position="bottom", legend.key.height=unit(5,"pt"),
              plot.subtitle=element_text(size=S1_SMALL, colour="grey30", margin=margin(b=2)),
              axis.text.x=element_text(angle=40, hjust=1))
 
 s1_save(p1, "S1I_usf2_hdac_axis.pdf", "I")
+print(STATS[, .(set, geno, factor, p=signif(p, 4), lab)])
 cat("\nDONE 76.\n")

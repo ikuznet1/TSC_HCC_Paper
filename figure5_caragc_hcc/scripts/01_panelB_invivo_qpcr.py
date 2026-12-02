@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """
-Figure 5 (Panel B) — In Vivo caRagC CLEAR-Gene qPCR (vv060 / vv055)
+Figure 5 (Panel B) — In Vivo caRagC CLEAR-Gene qPCR (short-term vv060 cohort)
 
-Reads data/InVivo_caRagC.xlsx (sheet 'Analysis'), normalizes CLEAR genes
-(RRAGD, GPNMB, UAP1L1, CTSD) to the mean of three housekeepers (BACTIN, 36B4, HPRT)
-across both runs, rescales so mean(Tsc1^LKO) = 1, tests group differences by
-two-sided Mann-Whitney U on dCt, and writes outputs + vector PDF/PNG figures.
+Reads data/InVivo_caRagC.xlsx (sheet 'Analysis'; short-term vv060 cohort
+shared with Figure S2E, mice #4346-#4417), averages both technical qPCR
+replicates per gene (cols 3-10 and 14-21) via geometric mean matching the
+Excel GEOMEAN block, normalizes CLEAR genes (RRAGD, GPNMB, UAP1L1, CTSD)
+to the geometric mean of three housekeepers (BACTIN, 36B4, HPRT), rescales
+so mean(Tsc1^LKO) = 1, tests group differences by two-sided Mann-Whitney U
+on dCt, and writes outputs + vector PDF/PNG figures.
 """
 from __future__ import annotations
 
@@ -49,8 +52,10 @@ plt.rcParams.update({
 
 def load() -> pd.DataFrame:
     ws = openpyxl.load_workbook(XLSX, data_only=True)["Analysis"]
-    c1 = {ws.cell(1, c).value: c for c in range(3, 11)}
-    c2 = {ws.cell(1, c).value: c for c in range(13, 16)}
+    c1 = {ws.cell(1, c).value: c for c in range(3, 11) if ws.cell(1, c).value is not None}
+    c2 = {ws.cell(1, c).value: c for c in range(14, 22) if ws.cell(1, c).value is not None}
+    for k in HK + [g for g, _ in GENES]:
+        assert k in c1 and k in c2, f"Missing gene {k} in replicate headers: c1={c1}, c2={c2}"
     rows = []
     for r in range(2, 25):
         g = ws.cell(r, 1).value
@@ -59,12 +64,17 @@ def load() -> pd.DataFrame:
         mid = int(ws.cell(r, 2).value)
         if not (4345 <= mid <= 4417):
             continue
-        hk = [ws.cell(r, c1[k]).value for k in HK] + [ws.cell(r, c2[k]).value for k in HK if k in c2]
+        hk_per_gene = []
+        for k in HK:
+            reps = [x for x in (ws.cell(r, c1[k]).value, ws.cell(r, c2[k]).value) if x is not None]
+            if reps:
+                hk_per_gene.append(float(stats.gmean(reps)))
+        hk_gm = float(stats.gmean(hk_per_gene))
         rec = dict(group=str(g).strip(), mouse=mid, batch="A" if mid <= 4354 else "B",
-                   hk=np.mean([x for x in hk if x is not None]))
+                   hk=hk_gm)
         for k, _ in GENES:
-            v = ws.cell(r, c1[k]).value
-            rec[k] = rec["hk"] - v if v is not None else np.nan
+            reps = [x for x in (ws.cell(r, c1[k]).value, ws.cell(r, c2[k]).value) if x is not None]
+            rec[k] = hk_gm - float(stats.gmean(reps)) if reps else np.nan
         rows.append(rec)
     df = pd.DataFrame(rows)
     for k, _ in GENES:
